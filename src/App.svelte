@@ -84,7 +84,6 @@
 <div class="app">
   <header>
     <h1>freqc</h1>
-    <p class="subtitle">Train your ears</p>
   </header>
 
   <main>
