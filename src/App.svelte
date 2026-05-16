@@ -93,6 +93,7 @@
       playing={state === 'playing'}
       onpress={handlePress}
       onrelease={handleRelease}
+      {waveform}
     />
 
     <RangeSlider

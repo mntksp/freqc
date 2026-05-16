@@ -39,6 +39,34 @@ test.describe('round flow', () => {
     await expect(page.getByRole('button', { name: 'Submit' })).toBeDisabled();
   });
 
+  test('play button icon changes to match selected waveform', async ({ page }) => {
+    await page.goto('/');
+
+    const playBtn = page.getByRole('button', { name: /play tone \(hold\)/i });
+    const getPath = () => playBtn.locator('svg path').getAttribute('d');
+
+    const sinePath = await getPath();
+
+    await page.getByRole('button', { name: 'Square' }).click();
+    const squarePath = await getPath();
+    expect(squarePath).not.toBe(sinePath);
+
+    await page.getByRole('button', { name: 'Saw' }).click();
+    const sawPath = await getPath();
+    expect(sawPath).not.toBe(sinePath);
+    expect(sawPath).not.toBe(squarePath);
+
+    await page.getByRole('button', { name: 'Triangle' }).click();
+    const trianglePath = await getPath();
+    expect(trianglePath).not.toBe(sinePath);
+    expect(trianglePath).not.toBe(squarePath);
+    expect(trianglePath).not.toBe(sawPath);
+
+    // Switching back restores the sine path
+    await page.getByRole('button', { name: 'Sine' }).click();
+    expect(await getPath()).toBe(sinePath);
+  });
+
   test('waveform picker reflects selection', async ({ page }) => {
     await page.goto('/');
 
