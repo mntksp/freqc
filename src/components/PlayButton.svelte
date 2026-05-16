@@ -1,15 +1,25 @@
 <script lang="ts">
   import { spring } from 'svelte/motion';
+  import type { Waveform } from '../lib/audio.js';
 
   let {
     onpress,
     onrelease,
     playing,
+    waveform = 'sine',
   }: {
     onpress: () => void;
     onrelease: () => void;
     playing: boolean;
+    waveform?: Waveform;
   } = $props();
+
+  const paths: Record<Waveform, string> = {
+    sine:     'M0 12 Q5 4 10 12 Q15 20 20 12 Q25 4 30 12 Q35 20 40 12',
+    square:   'M0 20 L0 4 L10 4 L10 20 L20 20 L20 4 L30 4 L30 20 L40 20',
+    sawtooth: 'M0 20 L10 4 L10 20 L20 4 L20 20 L30 4 L30 20 L40 4',
+    triangle: 'M0 20 L10 4 L20 20 L30 4 L40 20',
+  };
 
   let pressed = $state(false);
   const scale = spring(1, { stiffness: 0.3, damping: 0.6 });
@@ -69,11 +79,12 @@
 >
   <svg viewBox="0 0 40 24" width="60" height="36" aria-hidden="true">
     <path
-      d="M0 12 Q5 4 10 12 Q15 20 20 12 Q25 4 30 12 Q35 20 40 12"
+      d={paths[waveform]}
       fill="none"
       stroke="currentColor"
       stroke-width="2.5"
       stroke-linecap="round"
+      stroke-linejoin="round"
     />
   </svg>
 </button>

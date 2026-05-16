@@ -114,4 +114,72 @@ describe('RangeSlider', () => {
     expect(low).toBeDisabled();
     expect(high).toBeDisabled();
   });
+
+  describe('dynamic z-index on pointerdown', () => {
+    function getTrackContainer(container: HTMLElement) {
+      return container.querySelector('.track-container') as HTMLElement;
+    }
+
+    function mockTrackRect(track: HTMLElement, width = 400) {
+      vi.spyOn(track, 'getBoundingClientRect').mockReturnValue({
+        left: 0,
+        top: 0,
+        right: width,
+        bottom: 0,
+        width,
+        height: 0,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      } as DOMRect);
+    }
+
+    test('pointerdown near low thumb raises low thumb z-index to 4', async () => {
+      // lowHz at 20% (slider pos 200), highHz at 80% (slider pos 800)
+      const { container } = setup({
+        lowHz: sliderToHz(0.2),
+        highHz: sliderToHz(0.8),
+      });
+      const track = getTrackContainer(container);
+      mockTrackRect(track);
+
+      // Click at 20% of 400px = clientX 80, near the low thumb
+      await fireEvent.pointerDown(track, { clientX: 80, bubbles: true });
+
+      const { low } = thumbs();
+      expect(low.style.zIndex).toBe('4');
+    });
+
+    test('pointerdown near high thumb raises high thumb z-index to 4', async () => {
+      const { container } = setup({
+        lowHz: sliderToHz(0.2),
+        highHz: sliderToHz(0.8),
+      });
+      const track = getTrackContainer(container);
+      mockTrackRect(track);
+
+      // Click at 80% of 400px = clientX 320, near the high thumb
+      await fireEvent.pointerDown(track, { clientX: 320, bubbles: true });
+
+      const { high } = thumbs();
+      expect(high.style.zIndex).toBe('4');
+    });
+
+    test('pointerdown when disabled does not change active thumb', async () => {
+      const { container } = setup({
+        lowHz: sliderToHz(0.5),
+        highHz: sliderToHz(0.5),
+        disabled: true,
+      });
+      const track = getTrackContainer(container);
+      mockTrackRect(track);
+
+      // Click near low thumb — but disabled, so should stay on high default
+      await fireEvent.pointerDown(track, { clientX: 200, bubbles: true });
+
+      const { high } = thumbs();
+      // Default activeThumb is 'high', so high should have z-index 4
+      expect(high.style.zIndex).toBe('4');
+    });
+  });
 });

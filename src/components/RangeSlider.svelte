@@ -26,6 +26,17 @@
   let highPct = $derived(hzToSlider(highHz) * 100);
   let actualPct = $derived(actualHz !== null ? hzToSlider(actualHz) * 100 : null);
 
+  let activeThumb = $state<'low' | 'high'>('high');
+
+  function handleTrackPointerDownCapture(e: PointerEvent) {
+    if (disabled) return;
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    const distLow = Math.abs(pct - lowPct);
+    const distHigh = Math.abs(pct - highPct);
+    activeThumb = distLow <= distHigh ? 'low' : 'high';
+  }
+
   function handleLowInput(e: Event) {
     const raw = Number((e.target as HTMLInputElement).value);
     const newLow = sliderToHz(raw / 1000);
@@ -44,7 +55,7 @@
 </script>
 
 <div class="range-slider">
-  <div class="track-container">
+  <div class="track-container" onpointerdowncapture={handleTrackPointerDownCapture}>
     <!-- Octave gridlines -->
     {#each OCTAVE_MARKS as hz}
       {@const pct = hzToSlider(hz) * 100}
@@ -75,6 +86,7 @@
     <input
       type="range"
       class="thumb thumb-low"
+      style="z-index: {activeThumb === 'low' ? 4 : 2}"
       min="0"
       max="1000"
       step="1"
@@ -89,6 +101,7 @@
     <input
       type="range"
       class="thumb thumb-high"
+      style="z-index: {activeThumb === 'high' ? 4 : 3}"
       min="0"
       max="1000"
       step="1"
@@ -244,14 +257,6 @@
 
   .thumb::-moz-range-track {
     background: transparent;
-  }
-
-  .thumb-low {
-    z-index: 2;
-  }
-
-  .thumb-high {
-    z-index: 3;
   }
 
   .labels {

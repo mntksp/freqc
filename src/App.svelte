@@ -84,7 +84,6 @@
 <div class="app">
   <header>
     <h1>freqc</h1>
-    <p class="subtitle">Train your ears</p>
   </header>
 
   <main>
@@ -94,6 +93,7 @@
       playing={state === 'playing'}
       onpress={handlePress}
       onrelease={handleRelease}
+      {waveform}
     />
 
     <RangeSlider
