@@ -5,7 +5,7 @@ export interface Round {
   guessLowHz: number;
   guessHighHz: number;
   withinRange: boolean;
-  abscentsCentsError: number;
+  absCentsError: number;
 }
 
 export class SessionStats {
@@ -23,21 +23,21 @@ export class SessionStats {
 
   get avgAbsCentsError(): number {
     if (this.rounds.length === 0) return 0;
-    const sum = this.rounds.reduce((acc, r) => acc + r.abscentsCentsError, 0);
+    const sum = this.rounds.reduce((acc, r) => acc + r.absCentsError, 0);
     return Math.round(sum / this.rounds.length);
   }
 
   recordRound(actualHz: number, guessLowHz: number, guessHighHz: number): void {
     const withinRange = isWithinRange(actualHz, guessLowHz, guessHighHz);
     const guessCenterHz = Math.sqrt(guessLowHz * guessHighHz);
-    const abscentsCentsError = Math.abs(centsError(guessCenterHz, actualHz));
+    const absCentsError = Math.abs(centsError(guessCenterHz, actualHz));
 
     this.rounds.push({
       actualHz,
       guessLowHz,
       guessHighHz,
       withinRange,
-      abscentsCentsError,
+      absCentsError,
     });
   }
 

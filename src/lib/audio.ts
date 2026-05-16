@@ -11,48 +11,50 @@ export class AudioEngine {
   }
 
   start(freq: number, waveform: Waveform): void {
-    if (this._isPlaying) {
-      this.stop();
-    }
+    if (!this.ctx) this.ctx = new AudioContext();
 
-    if (!this.ctx) {
-      this.ctx = new AudioContext();
+    // Abandon any existing oscillator (covers both playing and fading-out states)
+    if (this.gainNode) {
+      this.gainNode.disconnect();
+      this.gainNode = null;
+    }
+    if (this.oscillator) {
+      try { this.oscillator.stop(); } catch {}
+      this.oscillator.disconnect();
+      this.oscillator = null;
     }
 
     const ctx = this.ctx;
-    const gainNode = ctx.createGain();
-    gainNode.gain.setValueAtTime(0.00001, ctx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.00001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+    gain.connect(ctx.destination);
 
-    const oscillator = ctx.createOscillator();
-    oscillator.type = waveform;
-    oscillator.frequency.setValueAtTime(freq, ctx.currentTime);
+    const osc = ctx.createOscillator();
+    osc.type = waveform;
+    osc.frequency.value = freq;
+    osc.connect(gain);
+    osc.start();
 
-    oscillator.connect(gainNode);
-    gainNode.connect(ctx.destination);
-    oscillator.start();
-
-    this.oscillator = oscillator;
-    this.gainNode = gainNode;
+    this.oscillator = osc;
+    this.gainNode = gain;
     this._isPlaying = true;
   }
 
   stop(): void {
-    if (!this._isPlaying || !this.ctx || !this.gainNode || !this.oscillator) {
-      return;
-    }
+    if (!this._isPlaying || !this.oscillator || !this.gainNode || !this.ctx) return;
 
     const ctx = this.ctx;
-    const gainNode = this.gainNode;
-    const oscillator = this.oscillator;
-
-    gainNode.gain.setValueAtTime(gainNode.gain.value, ctx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.02);
-    oscillator.stop(ctx.currentTime + 0.025);
+    const gain = this.gainNode;
+    const osc = this.oscillator;
 
     this._isPlaying = false;
     this.oscillator = null;
     this.gainNode = null;
+
+    gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.02);
+    osc.stop(ctx.currentTime + 0.025);
   }
 
   dispose(): void {
