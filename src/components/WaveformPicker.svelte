@@ -80,7 +80,7 @@
     border-radius: 999px;
     border: none;
     background: transparent;
-    color: var(--picker-inactive, rgba(255, 255, 255, 0.4));
+    color: var(--picker-inactive, rgba(255, 255, 255, 0.72));
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
     font-size: 10px;
