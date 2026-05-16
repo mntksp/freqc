@@ -58,7 +58,6 @@
 <button
   class="play-btn"
   class:playing
-  role="button"
   tabindex="0"
   aria-label="Play tone (hold)"
   style="transform: scale({$scale})"
