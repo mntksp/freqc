@@ -79,6 +79,8 @@
       max="1000"
       step="1"
       value={lowSlider}
+      aria-label="Lower bound frequency"
+      aria-valuetext={formatHz(lowHz)}
       {disabled}
       oninput={handleLowInput}
     />
@@ -91,6 +93,8 @@
       max="1000"
       step="1"
       value={highSlider}
+      aria-label="Upper bound frequency"
+      aria-valuetext={formatHz(highHz)}
       {disabled}
       oninput={handleHighInput}
     />
@@ -265,10 +269,10 @@
   }
 
   .label-low {
-    color: var(--low-thumb, #7c3aed);
+    color: var(--low-thumb-label, #c4b5fd);
   }
 
   .label-high {
-    color: var(--high-thumb, #0ea5e9);
+    color: var(--high-thumb-label, #7dd3fc);
   }
 </style>

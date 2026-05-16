@@ -61,14 +61,14 @@
   .value {
     font-size: 28px;
     font-weight: 700;
-    color: var(--accent, #7c3aed);
+    color: var(--accent-bright, #a78bfa);
     line-height: 1;
     margin-bottom: 6px;
   }
 
   .label {
     font-size: 12px;
-    color: var(--label-color, rgba(255, 255, 255, 0.5));
+    color: var(--label-color, rgba(255, 255, 255, 0.78));
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
