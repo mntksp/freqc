@@ -94,9 +94,9 @@
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 2px solid var(--accent, #7c3aed);
-    background: var(--btn-bg, #1a1a2e);
-    color: var(--accent, #7c3aed);
+    border: 2px solid var(--accent);
+    background: var(--btn-bg);
+    color: var(--accent);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -109,18 +109,18 @@
   }
 
   .play-btn:focus-visible {
-    outline: 2px solid var(--accent, #7c3aed);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
 
   .play-btn:hover {
-    background: var(--btn-hover-bg, #22223b);
+    background: var(--btn-hover-bg);
   }
 
   .play-btn.playing {
     animation: pulse-glow 1s ease-in-out infinite;
-    border-color: var(--accent-bright, #a855f7);
-    color: var(--accent-bright, #a855f7);
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
   }
 
   @keyframes pulse-glow {

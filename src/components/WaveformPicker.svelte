@@ -64,8 +64,8 @@
   .waveform-picker {
     display: flex;
     border-radius: 999px;
-    background: var(--picker-bg, #1a1a2e);
-    border: 1px solid var(--picker-border, rgba(255, 255, 255, 0.1));
+    background: var(--picker-bg);
+    border: 1px solid var(--picker-border);
     padding: 3px;
     gap: 2px;
   }
@@ -80,7 +80,7 @@
     border-radius: 999px;
     border: none;
     background: transparent;
-    color: var(--picker-inactive, rgba(255, 255, 255, 0.72));
+    color: var(--picker-inactive);
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
     font-size: 10px;
@@ -92,12 +92,12 @@
   }
 
   .option:hover:not(:disabled):not(.active) {
-    background: var(--picker-hover, rgba(255, 255, 255, 0.07));
-    color: var(--picker-hover-text, rgba(255, 255, 255, 0.7));
+    background: var(--picker-hover);
+    color: var(--picker-hover-text);
   }
 
   .option.active {
-    background: var(--accent, #7c3aed);
+    background: var(--accent);
     color: #fff;
   }
 

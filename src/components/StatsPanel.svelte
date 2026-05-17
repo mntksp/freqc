@@ -50,8 +50,8 @@
   }
 
   .card {
-    background: var(--card-bg, #1a1a2e);
-    border: 1px solid var(--card-border, rgba(255, 255, 255, 0.08));
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 16px 24px;
     text-align: center;
@@ -61,14 +61,14 @@
   .value {
     font-size: 28px;
     font-weight: 700;
-    color: var(--accent-bright, #a78bfa);
+    color: var(--accent-bright);
     line-height: 1;
     margin-bottom: 6px;
   }
 
   .label {
     font-size: 12px;
-    color: var(--label-color, rgba(255, 255, 255, 0.78));
+    color: var(--label-color);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }

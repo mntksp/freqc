@@ -7,6 +7,29 @@
   --text: #e2e8f0;
   --text-muted: #94a3b8;
   --radius: 12px;
+
+  /* Component tokens */
+  --accent-bright: #a78bfa;
+  --accent-hover: #6d28d9;
+  --accent-translucent: rgba(124, 58, 237, 0.35);
+  --btn-bg: #1a1a2e;
+  --btn-hover-bg: #22223b;
+  --picker-bg: #1a1a2e;
+  --picker-border: rgba(255, 255, 255, 0.1);
+  --picker-inactive: rgba(255, 255, 255, 0.72);
+  --picker-hover: rgba(255, 255, 255, 0.07);
+  --picker-hover-text: rgba(255, 255, 255, 0.7);
+  --card-bg: #1a1a2e;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --track-bg: #2a2a3e;
+  --gridline-color: rgba(255, 255, 255, 0.1);
+  --actual-color: #f59e0b;
+  --low-thumb: #7c3aed;
+  --high-thumb: #0ea5e9;
+  --low-thumb-label: #c4b5fd;
+  --high-thumb-label: #7dd3fc;
+  --label-color: rgba(255, 255, 255, 0.6);
+
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 16px;
   color: var(--text);

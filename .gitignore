@@ -3,6 +3,7 @@ dist/
 .DS_Store
 *.local
 .claude/settings.local.json
+.reports/
 playwright-report/
 test-results/
 coverage/

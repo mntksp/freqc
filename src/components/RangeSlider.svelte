@@ -128,7 +128,7 @@
   .track-container {
     position: relative;
     height: 6px;
-    background: var(--track-bg, #2a2a3e);
+    background: var(--track-bg);
     border-radius: 3px;
     margin: 24px 0 8px;
   }
@@ -138,7 +138,7 @@
     top: -4px;
     bottom: -4px;
     width: 1px;
-    background: var(--gridline-color, rgba(255, 255, 255, 0.1));
+    background: var(--gridline-color);
     pointer-events: none;
   }
 
@@ -146,7 +146,7 @@
     position: absolute;
     top: 0;
     height: 100%;
-    background: var(--accent-translucent, rgba(124, 58, 237, 0.35));
+    background: var(--accent-translucent);
     border-radius: 3px;
     pointer-events: none;
   }
@@ -164,7 +164,7 @@
 
   .actual-label {
     font-size: 11px;
-    color: var(--actual-color, #f59e0b);
+    color: var(--actual-color);
     white-space: nowrap;
     margin-bottom: 2px;
   }
@@ -172,7 +172,7 @@
   .actual-line {
     width: 2px;
     height: 34px;
-    background: var(--actual-color, #f59e0b);
+    background: var(--actual-color);
     border-radius: 1px;
   }
 
@@ -227,14 +227,14 @@
   }
 
   .thumb-low::-webkit-slider-thumb {
-    background: var(--low-thumb, #7c3aed);
-    border-color: var(--low-thumb, #7c3aed);
+    background: var(--low-thumb);
+    border-color: var(--low-thumb);
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
   }
 
   .thumb-high::-webkit-slider-thumb {
-    background: var(--high-thumb, #0ea5e9);
-    border-color: var(--high-thumb, #0ea5e9);
+    background: var(--high-thumb);
+    border-color: var(--high-thumb);
     box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
   }
 
@@ -249,13 +249,13 @@
   }
 
   .thumb-low::-moz-range-thumb {
-    background: var(--low-thumb, #7c3aed);
-    border-color: var(--low-thumb, #7c3aed);
+    background: var(--low-thumb);
+    border-color: var(--low-thumb);
   }
 
   .thumb-high::-moz-range-thumb {
-    background: var(--high-thumb, #0ea5e9);
-    border-color: var(--high-thumb, #0ea5e9);
+    background: var(--high-thumb);
+    border-color: var(--high-thumb);
   }
 
   .thumb::-webkit-slider-runnable-track {
@@ -276,15 +276,15 @@
     position: absolute;
     transform: translateX(-50%);
     font-size: 11px;
-    color: var(--label-color, rgba(255, 255, 255, 0.6));
+    color: var(--label-color);
     white-space: nowrap;
   }
 
   .label-low {
-    color: var(--low-thumb-label, #c4b5fd);
+    color: var(--low-thumb-label);
   }
 
   .label-high {
-    color: var(--high-thumb-label, #7dd3fc);
+    color: var(--high-thumb-label);
   }
 </style>
