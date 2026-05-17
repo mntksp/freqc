@@ -1,4 +1,5 @@
-export type Waveform = 'sine' | 'square' | 'sawtooth' | 'triangle';
+export const WAVEFORMS = ['sine', 'square', 'sawtooth', 'triangle'] as const;
+export type Waveform = typeof WAVEFORMS[number];
 
 export class AudioEngine {
   private ctx: AudioContext | null = null;
