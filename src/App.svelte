@@ -1,6 +1,6 @@
 <script lang="ts">
   import { AudioEngine, type Waveform } from './lib/audio.js';
-  import { SessionStats } from './lib/stats.js';
+  import { computeRound, withinRangePct, avgAbsCentsError, type Round } from './lib/stats.js';
   import { randomFrequency, sliderToHz } from './lib/frequency.js';
   import PlayButton from './components/PlayButton.svelte';
   import RangeSlider from './components/RangeSlider.svelte';
@@ -18,13 +18,12 @@
   let waveform = $state<Waveform>('sine');
   let sliderTouched = $state(false);
 
-  // Reactive stats display variables
-  let rounds = $state(0);
-  let withinPct = $state(0);
-  let avgCents = $state(0);
+  let roundsLog = $state<Round[]>([]);
+  let totalRounds = $derived(roundsLog.length);
+  let withinPct = $derived(withinRangePct(roundsLog));
+  let avgCents = $derived(avgAbsCentsError(roundsLog));
 
   const audio = new AudioEngine();
-  const stats = new SessionStats();
 
   $effect(() => {
     return () => {
@@ -64,10 +63,7 @@
       audio.stop();
     }
     actualHz = targetHz;
-    stats.recordRound(targetHz, lowHz, highHz);
-    rounds = stats.totalRounds;
-    withinPct = stats.withinRangePct;
-    avgCents = stats.avgAbsCentsError;
+    roundsLog = [...roundsLog, computeRound(targetHz, lowHz, highHz)];
     state = 'revealed';
   }
 
@@ -115,7 +111,7 @@
     {/if}
 
     <StatsPanel
-      totalRounds={rounds}
+      totalRounds={totalRounds}
       withinRangePct={withinPct}
       avgAbsCentsError={avgCents}
     />
