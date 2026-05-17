@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tweened } from 'svelte/motion';
+  import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import { fly } from 'svelte/transition';
 
@@ -13,29 +13,29 @@
     avgAbsCentsError: number;
   } = $props();
 
-  const tweenedRounds = tweened(0, { duration: 600, easing: cubicOut });
-  const tweenedWithin = tweened(0, { duration: 600, easing: cubicOut });
-  const tweenedCents = tweened(0, { duration: 600, easing: cubicOut });
+  const tRounds = new Tween(0, { duration: 600, easing: cubicOut });
+  const tWithin = new Tween(0, { duration: 600, easing: cubicOut });
+  const tCents  = new Tween(0, { duration: 600, easing: cubicOut });
 
   $effect(() => {
-    tweenedRounds.set(totalRounds);
-    tweenedWithin.set(withinRangePct);
-    tweenedCents.set(avgAbsCentsError);
+    tRounds.target = totalRounds;
+    tWithin.target = withinRangePct;
+    tCents.target = avgAbsCentsError;
   });
 </script>
 
 {#if totalRounds > 0}
   <div class="stats-panel" transition:fly={{ y: 20, duration: 400 }}>
     <div class="card">
-      <div class="value">{Math.round($tweenedRounds)}</div>
+      <div class="value">{Math.round(tRounds.current)}</div>
       <div class="label">Rounds</div>
     </div>
     <div class="card">
-      <div class="value">{Math.round($tweenedWithin)}%</div>
+      <div class="value">{Math.round(tWithin.current)}%</div>
       <div class="label">Within Range</div>
     </div>
     <div class="card">
-      <div class="value">{Math.round($tweenedCents)}¢</div>
+      <div class="value">{Math.round(tCents.current)}¢</div>
       <div class="label">Avg Error</div>
     </div>
   </div>
