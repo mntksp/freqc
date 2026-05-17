@@ -28,7 +28,7 @@ function setup(
 function thumbs(): { low: HTMLInputElement; high: HTMLInputElement } {
   const inputs = screen.getAllByRole('slider') as HTMLInputElement[];
   // Order matches DOM order: low rendered first, then high.
-  return { low: inputs[0], high: inputs[1] };
+  return { low: inputs[0]!, high: inputs[1]! };
 }
 
 describe('RangeSlider', () => {
@@ -57,7 +57,7 @@ describe('RangeSlider', () => {
     const { low } = thumbs();
     await fireEvent.input(low, { target: { value: '400' } });
     expect(onchange).toHaveBeenCalledOnce();
-    const [newLow, newHigh] = onchange.mock.calls[0];
+    const [newLow, newHigh] = onchange.mock.calls[0]!;
     expect(newLow).toBeCloseTo(sliderToHz(0.4), 4);
     expect(newHigh).toBe(props.highHz);
   });
@@ -66,7 +66,7 @@ describe('RangeSlider', () => {
     const { onchange, props } = setup();
     const { high } = thumbs();
     await fireEvent.input(high, { target: { value: '600' } });
-    const [newLow, newHigh] = onchange.mock.calls[0];
+    const [newLow, newHigh] = onchange.mock.calls[0]!;
     expect(newLow).toBe(props.lowHz);
     expect(newHigh).toBeCloseTo(sliderToHz(0.6), 4);
   });
@@ -79,7 +79,7 @@ describe('RangeSlider', () => {
     const { low } = thumbs();
     // Try to push low all the way to 1000 — should clamp just below high.
     await fireEvent.input(low, { target: { value: '1000' } });
-    const [newLow] = onchange.mock.calls[0];
+    const [newLow] = onchange.mock.calls[0]!;
     expect(newLow).toBeLessThan(props.highHz);
   });
 
@@ -90,7 +90,7 @@ describe('RangeSlider', () => {
     });
     const { high } = thumbs();
     await fireEvent.input(high, { target: { value: '0' } });
-    const [, newHigh] = onchange.mock.calls[0];
+    const [, newHigh] = onchange.mock.calls[0]!;
     expect(newHigh).toBeGreaterThan(props.lowHz);
   });
 
@@ -101,7 +101,7 @@ describe('RangeSlider', () => {
     const { low } = thumbs();
     // Push low all the way to 1000, should clamp to highSlider - 1
     await fireEvent.input(low, { target: { value: '1000' } });
-    const [newLow] = onchange.mock.calls[0];
+    const [newLow] = onchange.mock.calls[0]!;
     expect(newLow).toBeLessThan(highHz);
     // Verify gap is exactly 1 slider unit
     const newLowSliderPos = Math.round(hzToSlider(newLow) * 1000);
@@ -116,7 +116,7 @@ describe('RangeSlider', () => {
     const { low } = thumbs();
     // Push low all the way to 1000, should clamp to highSlider - 1
     await fireEvent.input(low, { target: { value: '1000' } });
-    const [newLow] = onchange.mock.calls[0];
+    const [newLow] = onchange.mock.calls[0]!;
     expect(newLow).toBeLessThan(highHz);
     // Verify gap is exactly 1 slider unit
     const newLowSliderPos = Math.round(hzToSlider(newLow) * 1000);
@@ -130,7 +130,7 @@ describe('RangeSlider', () => {
     const { onchange } = setup({ lowHz, highHz });
     const { high } = thumbs();
     await fireEvent.input(high, { target: { value: '0' } });
-    const [, newHigh] = onchange.mock.calls[0];
+    const [, newHigh] = onchange.mock.calls[0]!;
     expect(newHigh).toBeGreaterThan(lowHz);
     // Verify gap is exactly 1 slider unit
     const lowSliderPos = Math.round(hzToSlider(lowHz) * 1000);

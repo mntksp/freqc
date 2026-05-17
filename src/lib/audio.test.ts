@@ -37,12 +37,12 @@ function lastCtx(engine: AudioEngine): MockCtx {
 
 function lastOscillator(ctx: MockCtx): MockOscillator {
   const results = ctx.createOscillator.mock.results;
-  return results[results.length - 1].value as MockOscillator;
+  return results[results.length - 1]!.value as MockOscillator;
 }
 
 function lastGain(ctx: MockCtx): MockGain {
   const results = ctx.createGain.mock.results;
-  return results[results.length - 1].value as MockGain;
+  return results[results.length - 1]!.value as MockGain;
 }
 
 describe('AudioEngine', () => {
