@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { spring } from 'svelte/motion';
+  import { Spring } from 'svelte/motion';
   import type { Waveform } from '../lib/audio.js';
 
   let {
@@ -22,11 +22,7 @@
   };
 
   let pressed = $state(false);
-  const scale = spring(1, { stiffness: 0.3, damping: 0.6 });
-
-  $effect(() => {
-    scale.set(playing ? 0.93 : 1);
-  });
+  const scale = Spring.of(() => playing ? 0.93 : 1, { stiffness: 0.3, damping: 0.6 });
 
   function handlePointerDown(e: PointerEvent) {
     if (pressed) return;
@@ -70,7 +66,7 @@
   class:playing
   tabindex="0"
   aria-label="Play tone (hold)"
-  style="transform: scale({$scale})"
+  style="transform: scale({scale.current})"
   onpointerdown={handlePointerDown}
   onpointerup={handlePointerUp}
   onpointercancel={handlePointerCancel}
