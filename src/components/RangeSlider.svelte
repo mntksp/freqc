@@ -39,18 +39,14 @@
 
   function handleLowInput(e: Event) {
     const raw = Number((e.target as HTMLInputElement).value);
-    const newLow = sliderToHz(raw / 1000);
-    const curHigh = highHz;
-    const newLowClamped = newLow < curHigh - sliderToHz(1 / 1000) ? newLow : curHigh - sliderToHz(1 / 1000);
-    onchange(newLowClamped, curHigh);
+    const clamped = Math.min(raw, highSlider - 1);
+    onchange(sliderToHz(clamped / 1000), highHz);
   }
 
   function handleHighInput(e: Event) {
     const raw = Number((e.target as HTMLInputElement).value);
-    const newHigh = sliderToHz(raw / 1000);
-    const curLow = lowHz;
-    const newHighClamped = newHigh > curLow + sliderToHz(1 / 1000) ? newHigh : curLow + sliderToHz(1 / 1000);
-    onchange(curLow, newHighClamped);
+    const clamped = Math.max(raw, lowSlider + 1);
+    onchange(lowHz, sliderToHz(clamped / 1000));
   }
 </script>
 

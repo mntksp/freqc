@@ -94,6 +94,50 @@ describe('RangeSlider', () => {
     expect(newHigh).toBeGreaterThan(props.lowHz);
   });
 
+  test('thumb gap is exactly 1 slider unit when low pushed to high at slider position 0.9', async () => {
+    const lowHz = sliderToHz(0.9);
+    const highHz = sliderToHz(0.99);
+    const { onchange } = setup({ lowHz, highHz });
+    const { low } = thumbs();
+    // Push low all the way to 1000, should clamp to highSlider - 1
+    await fireEvent.input(low, { target: { value: '1000' } });
+    const [newLow] = onchange.mock.calls[0];
+    expect(newLow).toBeLessThan(highHz);
+    // Verify gap is exactly 1 slider unit
+    const newLowSliderPos = Math.round(hzToSlider(newLow) * 1000);
+    const highSliderPos = Math.round(hzToSlider(highHz) * 1000);
+    expect(highSliderPos - newLowSliderPos).toBe(1);
+  });
+
+  test('thumb gap is exactly 1 slider unit when low pushed to high at slider position 0.01', async () => {
+    const lowHz = sliderToHz(0.01);
+    const highHz = sliderToHz(0.1);
+    const { onchange } = setup({ lowHz, highHz });
+    const { low } = thumbs();
+    // Push low all the way to 1000, should clamp to highSlider - 1
+    await fireEvent.input(low, { target: { value: '1000' } });
+    const [newLow] = onchange.mock.calls[0];
+    expect(newLow).toBeLessThan(highHz);
+    // Verify gap is exactly 1 slider unit
+    const newLowSliderPos = Math.round(hzToSlider(newLow) * 1000);
+    const highSliderPos = Math.round(hzToSlider(highHz) * 1000);
+    expect(highSliderPos - newLowSliderPos).toBe(1);
+  });
+
+  test('thumb gap is exactly 1 slider unit when high pushed to low', async () => {
+    const highHz = sliderToHz(0.1);
+    const lowHz = sliderToHz(0.01);
+    const { onchange } = setup({ lowHz, highHz });
+    const { high } = thumbs();
+    await fireEvent.input(high, { target: { value: '0' } });
+    const [, newHigh] = onchange.mock.calls[0];
+    expect(newHigh).toBeGreaterThan(lowHz);
+    // Verify gap is exactly 1 slider unit
+    const lowSliderPos = Math.round(hzToSlider(lowHz) * 1000);
+    const newHighSliderPos = Math.round(hzToSlider(newHigh) * 1000);
+    expect(newHighSliderPos - lowSliderPos).toBe(1);
+  });
+
   test('actual-frequency marker is hidden until actualHz is set', () => {
     const { rerender } = setup({ actualHz: null });
     expect(screen.queryByText(/440 Hz/)).not.toBeInTheDocument();
