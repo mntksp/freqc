@@ -159,6 +159,22 @@ describe('RangeSlider', () => {
     expect(high).toBeDisabled();
   });
 
+  test('low thumb input with NaN value does not invoke onchange', () => {
+    const { onchange } = setup();
+    const { low } = thumbs();
+    Object.defineProperty(low, 'value', { value: 'foo', writable: true, configurable: true });
+    fireEvent.input(low);
+    expect(onchange).not.toHaveBeenCalled();
+  });
+
+  test('high thumb input with NaN value does not invoke onchange', () => {
+    const { onchange } = setup();
+    const { high } = thumbs();
+    Object.defineProperty(high, 'value', { value: 'foo', writable: true, configurable: true });
+    fireEvent.input(high);
+    expect(onchange).not.toHaveBeenCalled();
+  });
+
   describe('dynamic z-index on pointerdown', () => {
     function getTrackContainer(container: HTMLElement) {
       return container.querySelector('.track-container') as HTMLElement;

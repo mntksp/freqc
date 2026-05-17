@@ -39,12 +39,14 @@
 
   function handleLowInput(e: Event) {
     const raw = Number((e.target as HTMLInputElement).value);
+    if (!Number.isFinite(raw)) return;
     const clamped = Math.min(raw, highSlider - 1);
     onchange(sliderToHz(clamped / 1000), highHz);
   }
 
   function handleHighInput(e: Event) {
     const raw = Number((e.target as HTMLInputElement).value);
+    if (!Number.isFinite(raw)) return;
     const clamped = Math.max(raw, lowSlider + 1);
     onchange(lowHz, sliderToHz(clamped / 1000));
   }
