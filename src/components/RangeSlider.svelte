@@ -51,7 +51,7 @@
 </script>
 
 <div class="range-slider">
-  <div class="track-container" onpointerdowncapture={handleTrackPointerDownCapture}>
+  <div class="track-container" data-active-thumb={activeThumb} onpointerdowncapture={handleTrackPointerDownCapture}>
     <!-- Octave gridlines -->
     {#each OCTAVE_MARKS as hz}
       {@const pct = hzToSlider(hz) * 100}
@@ -82,7 +82,6 @@
     <input
       type="range"
       class="thumb thumb-low"
-      style="z-index: {activeThumb === 'low' ? 4 : 2}"
       min="0"
       max="1000"
       step="1"
@@ -97,7 +96,6 @@
     <input
       type="range"
       class="thumb thumb-high"
-      style="z-index: {activeThumb === 'high' ? 4 : 3}"
       min="0"
       max="1000"
       step="1"
@@ -192,6 +190,19 @@
     cursor: pointer;
     margin: 0;
     pointer-events: none;
+    z-index: 2;
+  }
+
+  .thumb-high {
+    z-index: 3;
+  }
+
+  [data-active-thumb="low"] .thumb-low {
+    z-index: 4;
+  }
+
+  [data-active-thumb="high"] .thumb-high {
+    z-index: 4;
   }
 
   .thumb:disabled {

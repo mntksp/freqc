@@ -190,8 +190,7 @@ describe('RangeSlider', () => {
       // Click at 20% of 400px = clientX 80, near the low thumb
       await fireEvent.pointerDown(track, { clientX: 80, bubbles: true });
 
-      const { low } = thumbs();
-      expect(low.style.zIndex).toBe('4');
+      expect(track.dataset.activeThumb).toBe('low');
     });
 
     test('pointerdown near high thumb raises high thumb z-index to 4', async () => {
@@ -205,8 +204,7 @@ describe('RangeSlider', () => {
       // Click at 80% of 400px = clientX 320, near the high thumb
       await fireEvent.pointerDown(track, { clientX: 320, bubbles: true });
 
-      const { high } = thumbs();
-      expect(high.style.zIndex).toBe('4');
+      expect(track.dataset.activeThumb).toBe('high');
     });
 
     test('pointerdown when disabled does not change active thumb', async () => {
@@ -221,9 +219,8 @@ describe('RangeSlider', () => {
       // Click near low thumb — but disabled, so should stay on high default
       await fireEvent.pointerDown(track, { clientX: 200, bubbles: true });
 
-      const { high } = thumbs();
-      // Default activeThumb is 'high', so high should have z-index 4
-      expect(high.style.zIndex).toBe('4');
+      // Default activeThumb is 'high', so it should stay 'high'
+      expect(track.dataset.activeThumb).toBe('high');
     });
   });
 });
