@@ -12,8 +12,9 @@ test.describe('round flow', () => {
     // Hold and release the play button → guessing state.
     const playBtn = page.getByRole('button', { name: /play tone \(hold\)/i });
     await playBtn.dispatchEvent('pointerdown', { pointerId: 1, button: 0 });
-    await page.waitForTimeout(100);
+    await expect(playBtn).toHaveClass(/playing/);
     await playBtn.dispatchEvent('pointerup', { pointerId: 1, button: 0 });
+    await expect(playBtn).not.toHaveClass(/playing/);
 
     // Submit still disabled until the slider is touched.
     await expect(submit).toBeDisabled();
@@ -86,8 +87,9 @@ test.describe('round flow', () => {
 
     async function completeRound() {
       await playBtn.dispatchEvent('pointerdown', { pointerId: 1, button: 0 });
-      await page.waitForTimeout(30);
+      await expect(playBtn).toHaveClass(/playing/);
       await playBtn.dispatchEvent('pointerup', { pointerId: 1, button: 0 });
+      await expect(playBtn).not.toHaveClass(/playing/);
       const lowThumb = page.getByRole('slider').first();
       await lowThumb.focus();
       await page.keyboard.press('ArrowRight');
