@@ -37,13 +37,6 @@ describe('WaveformPicker', () => {
     );
   });
 
-  test('clicking an option fires onchange with the corresponding waveform', async () => {
-    const user = userEvent.setup();
-    const { onchange } = setup({ value: 'sine' });
-    await user.click(screen.getByRole('button', { name: 'Saw' }));
-    expect(onchange).toHaveBeenCalledWith('sawtooth');
-  });
-
   test('each waveform maps to the correct onchange value', async () => {
     const user = userEvent.setup();
     const cases: Array<[string, Waveform]> = [
