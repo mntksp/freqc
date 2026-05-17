@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import { AudioEngine, type Waveform } from './lib/audio.js';
   import { computeRound, withinRangePct, avgAbsCentsError, type Round } from './lib/stats.js';
   import { randomFrequency, sliderToHz } from './lib/frequency.js';
@@ -25,11 +26,7 @@
 
   const audio = new AudioEngine();
 
-  $effect(() => {
-    return () => {
-      audio.dispose();
-    };
-  });
+  onDestroy(() => audio.dispose());
 
   function handlePress() {
     if (state === 'idle' || state === 'guessing') {
