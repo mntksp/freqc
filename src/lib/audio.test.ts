@@ -45,6 +45,112 @@ function lastGain(ctx: MockCtx): MockGain {
   return results[results.length - 1]!.value as MockGain;
 }
 
+function nthOscillator(ctx: MockCtx, n: number): MockOscillator {
+  return ctx.createOscillator.mock.results[n]!.value as MockOscillator;
+}
+
+function nthGain(ctx: MockCtx, n: number): MockGain {
+  return ctx.createGain.mock.results[n]!.value as MockGain;
+}
+
+describe("AudioEngine.playMelodicInterval", () => {
+  let engine: AudioEngine;
+
+  beforeEach(() => {
+    engine = new AudioEngine();
+    // Ensure ctx is initialized by triggering it
+    engine.start(1, "sine");
+    // Reset mock call history so playMelodicInterval calls are isolated
+    const ctx = lastCtx(engine);
+    ctx.createOscillator.mockClear();
+    ctx.createGain.mockClear();
+    engine.stop();
+  });
+
+  test("creates two oscillators with correct frequency and waveform", () => {
+    engine.playMelodicInterval(220, 330, "square");
+    const ctx = lastCtx(engine);
+    const osc1 = nthOscillator(ctx, 0);
+    const osc2 = nthOscillator(ctx, 1);
+    expect(osc1.frequency.value).toBe(220);
+    expect(osc1.type).toBe("square");
+    expect(osc2.frequency.value).toBe(330);
+    expect(osc2.type).toBe("square");
+  });
+
+  test("schedules attack/release ramps for note 1", () => {
+    engine.playMelodicInterval(220, 330, "sine");
+    const ctx = lastCtx(engine);
+    const gain1 = nthGain(ctx, 0);
+    expect(gain1.gain.setValueAtTime).toHaveBeenCalledWith(0.00001, 0);
+    expect(gain1.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.25,
+      0.02,
+    );
+    expect(gain1.gain.setValueAtTime).toHaveBeenCalledWith(0.25, 0.98);
+    expect(gain1.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.00001,
+      1.0,
+    );
+  });
+
+  test("schedules attack/release ramps for note 2", () => {
+    engine.playMelodicInterval(220, 330, "sine");
+    const ctx = lastCtx(engine);
+    const gain2 = nthGain(ctx, 1);
+    expect(gain2.gain.setValueAtTime).toHaveBeenCalledWith(0.00001, 1.2);
+    expect(gain2.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.25,
+      expect.closeTo(1.22, 4),
+    );
+    expect(gain2.gain.setValueAtTime).toHaveBeenCalledWith(
+      0.25,
+      expect.closeTo(2.18, 4),
+    );
+    expect(gain2.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.00001,
+      expect.closeTo(2.2, 4),
+    );
+  });
+
+  test("starts oscillators at correct scheduled times", () => {
+    engine.playMelodicInterval(220, 330, "sine");
+    const ctx = lastCtx(engine);
+    const osc1 = nthOscillator(ctx, 0);
+    const osc2 = nthOscillator(ctx, 1);
+    expect(osc1.start).toHaveBeenCalledWith(0);
+    expect(osc1.stop).toHaveBeenCalledWith(expect.closeTo(1.005, 4));
+    expect(osc2.start).toHaveBeenCalledWith(expect.closeTo(1.2, 4));
+    expect(osc2.stop).toHaveBeenCalledWith(expect.closeTo(2.205, 4));
+  });
+
+  test("does not set isPlaying to true", () => {
+    engine.playMelodicInterval(220, 330, "sine");
+    expect(engine.isPlaying).toBe(false);
+  });
+
+  test("successive calls tear down previous batch (regression guard)", () => {
+    engine.playMelodicInterval(220, 330, "sine");
+    const ctx = lastCtx(engine);
+    const osc1First = nthOscillator(ctx, 0);
+    const osc2First = nthOscillator(ctx, 1);
+
+    engine.playMelodicInterval(440, 660, "sine");
+
+    expect(osc1First.disconnect).toHaveBeenCalled();
+    expect(osc2First.disconnect).toHaveBeenCalled();
+  });
+
+  test("start() still works after playMelodicInterval()", () => {
+    engine.playMelodicInterval(220, 330, "sine");
+    engine.start(440, "sine");
+    expect(engine.isPlaying).toBe(true);
+    const ctx = lastCtx(engine);
+    const lastOsc = lastOscillator(ctx);
+    expect(lastOsc.frequency.value).toBe(440);
+  });
+});
+
 describe("AudioEngine", () => {
   let engine: AudioEngine;
 
