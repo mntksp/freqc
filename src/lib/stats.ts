@@ -1,4 +1,4 @@
-import { isWithinRange, centsError } from './frequency.js';
+import { isWithinRange, centsError } from "./frequency.js";
 
 export interface Round {
   actualHz: number;
@@ -8,7 +8,11 @@ export interface Round {
   absCentsError: number;
 }
 
-export function computeRound(actualHz: number, guessLowHz: number, guessHighHz: number): Round {
+export function computeRound(
+  actualHz: number,
+  guessLowHz: number,
+  guessHighHz: number,
+): Round {
   const withinRange = isWithinRange(actualHz, guessLowHz, guessHighHz);
   const guessCenterHz = Math.sqrt(guessLowHz * guessHighHz);
   const absCentsError = Math.abs(centsError(guessCenterHz, actualHz));
@@ -17,7 +21,7 @@ export function computeRound(actualHz: number, guessLowHz: number, guessHighHz: 
 
 export function withinRangePct(rounds: readonly Round[]): number {
   if (rounds.length === 0) return 0;
-  const count = rounds.filter(r => r.withinRange).length;
+  const count = rounds.filter((r) => r.withinRange).length;
   return Math.round((count / rounds.length) * 1000) / 10;
 }
 

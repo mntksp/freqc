@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { WAVEFORMS, type Waveform } from '../lib/audio.js';
+  import { WAVEFORMS, type Waveform } from "../lib/audio.js";
 
   let {
     value,
@@ -12,22 +12,22 @@
   } = $props();
 
   const LABELS: Record<Waveform, string> = {
-    sine: 'Sine',
-    square: 'Square',
-    sawtooth: 'Saw',
-    triangle: 'Triangle',
+    sine: "Sine",
+    square: "Square",
+    sawtooth: "Saw",
+    triangle: "Triangle",
   };
 
   const PATHS: Record<Waveform, string> = {
-    sine: 'M0 10 Q5 0 10 10 Q15 20 20 10 Q25 0 30 10 Q35 20 40 10',
-    square: 'M0 16 L0 4 L10 4 L10 16 L20 16 L20 4 L30 4 L30 16 L40 16',
-    sawtooth: 'M0 16 L10 4 L10 16 L20 4 L20 16 L30 4 L30 16 L40 4',
-    triangle: 'M0 16 L10 4 L20 16 L30 4 L40 16',
+    sine: "M0 10 Q5 0 10 10 Q15 20 20 10 Q25 0 30 10 Q35 20 40 10",
+    square: "M0 16 L0 4 L10 4 L10 16 L20 16 L20 4 L30 4 L30 16 L40 16",
+    sawtooth: "M0 16 L10 4 L10 16 L20 4 L20 16 L30 4 L30 16 L40 4",
+    triangle: "M0 16 L10 4 L20 16 L30 4 L40 16",
   };
 </script>
 
 <div class="waveform-picker" role="group" aria-label="Waveform">
-  {#each WAVEFORMS as waveform}
+  {#each WAVEFORMS as waveform (waveform)}
     <button
       class="option"
       class:active={value === waveform}
@@ -73,7 +73,9 @@
     background: transparent;
     color: var(--picker-inactive);
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    transition:
+      background 0.2s,
+      color 0.2s;
     font-size: 10px;
   }
 

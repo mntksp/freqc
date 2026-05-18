@@ -24,7 +24,10 @@
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    transition:
+      background 0.15s,
+      transform 0.1s,
+      box-shadow 0.15s;
     box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
   }
 

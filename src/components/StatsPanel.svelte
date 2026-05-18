@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Tween } from 'svelte/motion';
-  import { cubicOut } from 'svelte/easing';
-  import { fly } from 'svelte/transition';
+  import { Tween } from "svelte/motion";
+  import { cubicOut } from "svelte/easing";
+  import { fly } from "svelte/transition";
 
   let {
     totalRounds,
@@ -15,7 +15,7 @@
 
   const tRounds = new Tween(0, { duration: 600, easing: cubicOut });
   const tWithin = new Tween(0, { duration: 600, easing: cubicOut });
-  const tCents  = new Tween(0, { duration: 600, easing: cubicOut });
+  const tCents = new Tween(0, { duration: 600, easing: cubicOut });
 
   $effect(() => {
     tRounds.target = totalRounds;

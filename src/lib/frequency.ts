@@ -17,7 +17,11 @@ export function centsError(guessCenterHz: number, actualHz: number): number {
   return 1200 * Math.log2(guessCenterHz / actualHz);
 }
 
-export function isWithinRange(actualHz: number, lowHz: number, highHz: number): boolean {
+export function isWithinRange(
+  actualHz: number,
+  lowHz: number,
+  highHz: number,
+): boolean {
   return actualHz >= lowHz && actualHz <= highHz;
 }
 
@@ -26,6 +30,6 @@ export function formatHz(hz: number): string {
     return `${Math.round(hz)} Hz`;
   }
   const khz = hz / 1000;
-  const formatted = khz.toFixed(1).replace(/\.0$/, '');
+  const formatted = khz.toFixed(1).replace(/\.0$/, "");
   return `${formatted} kHz`;
 }

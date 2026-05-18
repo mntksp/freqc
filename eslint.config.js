@@ -1,8 +1,8 @@
-import svelteConfig from './svelte.config.js';
-import js from '@eslint/js';
-import ts from 'typescript-eslint';
-import svelte from 'eslint-plugin-svelte';
-import globals from 'globals';
+import svelteConfig from "./svelte.config.js";
+import js from "@eslint/js";
+import ts from "typescript-eslint";
+import svelte from "eslint-plugin-svelte";
+import globals from "globals";
 
 export default [
   js.configs.recommended,
@@ -14,14 +14,14 @@ export default [
     },
   },
   {
-    files: ['**/*.svelte'],
+    files: ["**/*.svelte"],
     languageOptions: {
       parserOptions: {
         parser: ts.parser,
-        extraFileExtensions: ['.svelte'],
+        extraFileExtensions: [".svelte"],
         svelteConfig,
       },
     },
   },
-  { ignores: ['dist/', 'playwright-report/', 'test-results/', 'coverage/'] },
+  { ignores: ["dist/", "playwright-report/", "test-results/", "coverage/"] },
 ];

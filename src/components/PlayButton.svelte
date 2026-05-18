@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { Spring } from 'svelte/motion';
-  import type { Waveform } from '../lib/audio.js';
+  import { Spring } from "svelte/motion";
+  import type { Waveform } from "../lib/audio.js";
 
   let {
     onpress,
     onrelease,
     playing,
-    waveform = 'sine',
+    waveform = "sine",
   }: {
     onpress: () => void;
     onrelease: () => void;
@@ -15,14 +15,17 @@
   } = $props();
 
   const paths: Record<Waveform, string> = {
-    sine:     'M0 12 Q5 4 10 12 Q15 20 20 12 Q25 4 30 12 Q35 20 40 12',
-    square:   'M0 20 L0 4 L10 4 L10 20 L20 20 L20 4 L30 4 L30 20 L40 20',
-    sawtooth: 'M0 20 L10 4 L10 20 L20 4 L20 20 L30 4 L30 20 L40 4',
-    triangle: 'M0 20 L10 4 L20 20 L30 4 L40 20',
+    sine: "M0 12 Q5 4 10 12 Q15 20 20 12 Q25 4 30 12 Q35 20 40 12",
+    square: "M0 20 L0 4 L10 4 L10 20 L20 20 L20 4 L30 4 L30 20 L40 20",
+    sawtooth: "M0 20 L10 4 L10 20 L20 4 L20 20 L30 4 L30 20 L40 4",
+    triangle: "M0 20 L10 4 L20 20 L30 4 L40 20",
   };
 
   let pressed = $state(false);
-  const scale = Spring.of(() => playing ? 0.93 : 1, { stiffness: 0.3, damping: 0.6 });
+  const scale = Spring.of(() => (playing ? 0.93 : 1), {
+    stiffness: 0.3,
+    damping: 0.6,
+  });
 
   function handlePointerDown(e: PointerEvent) {
     if (pressed) return;
@@ -44,7 +47,7 @@
   }
 
   function handleKeyDown(e: KeyboardEvent) {
-    if (e.key === ' ') {
+    if (e.key === " ") {
       e.preventDefault();
       if (!pressed) {
         pressed = true;
@@ -54,7 +57,7 @@
   }
 
   function handleKeyUp(e: KeyboardEvent) {
-    if (e.key === ' ' && pressed) {
+    if (e.key === " " && pressed) {
       pressed = false;
       onrelease();
     }
@@ -98,7 +101,9 @@
     align-items: center;
     justify-content: center;
     outline: none;
-    transition: border-color 0.2s, background 0.2s;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
     box-shadow: 0 0 0 0 transparent;
     user-select: none;
     touch-action: none;
@@ -120,7 +125,8 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% {
+    0%,
+    100% {
       box-shadow: 0 0 8px 2px rgba(124, 58, 237, 0.4);
     }
     50% {

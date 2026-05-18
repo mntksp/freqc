@@ -1,22 +1,27 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte';
-  import { AudioEngine, type Waveform } from './lib/audio.js';
-  import { computeRound, withinRangePct, avgAbsCentsError, type Round } from './lib/stats.js';
-  import { randomFrequency, sliderToHz } from './lib/frequency.js';
-  import PlayButton from './components/PlayButton.svelte';
-  import RangeSlider from './components/RangeSlider.svelte';
-  import WaveformPicker from './components/WaveformPicker.svelte';
-  import SubmitButton from './components/SubmitButton.svelte';
-  import StatsPanel from './components/StatsPanel.svelte';
+  import { onDestroy } from "svelte";
+  import { AudioEngine, type Waveform } from "./lib/audio.js";
+  import {
+    computeRound,
+    withinRangePct,
+    avgAbsCentsError,
+    type Round,
+  } from "./lib/stats.js";
+  import { randomFrequency, sliderToHz } from "./lib/frequency.js";
+  import PlayButton from "./components/PlayButton.svelte";
+  import RangeSlider from "./components/RangeSlider.svelte";
+  import WaveformPicker from "./components/WaveformPicker.svelte";
+  import SubmitButton from "./components/SubmitButton.svelte";
+  import StatsPanel from "./components/StatsPanel.svelte";
 
-  type RoundState = 'idle' | 'playing' | 'guessing' | 'revealed';
+  type RoundState = "idle" | "playing" | "guessing" | "revealed";
 
-  let state = $state<RoundState>('idle');
+  let state = $state<RoundState>("idle");
   let targetHz = $state(randomFrequency());
   let actualHz = $state<number | null>(null);
   let lowHz = $state(sliderToHz(0.2));
   let highHz = $state(sliderToHz(0.8));
-  let waveform = $state<Waveform>('sine');
+  let waveform = $state<Waveform>("sine");
   let sliderTouched = $state(false);
 
   let roundsLog = $state<Round[]>([]);
@@ -29,16 +34,16 @@
   onDestroy(() => audio.dispose());
 
   function handlePress() {
-    if (state === 'idle' || state === 'guessing') {
+    if (state === "idle" || state === "guessing") {
       audio.start(targetHz, waveform);
-      state = 'playing';
+      state = "playing";
     }
   }
 
   function handleRelease() {
-    if (state === 'playing') {
+    if (state === "playing") {
       audio.stop();
-      state = 'guessing';
+      state = "guessing";
     }
   }
 
@@ -50,7 +55,7 @@
 
   function handleWaveformChange(w: Waveform) {
     waveform = w;
-    if (state === 'playing') {
+    if (state === "playing") {
       audio.start(targetHz, waveform);
     }
   }
@@ -61,7 +66,7 @@
     }
     actualHz = targetHz;
     roundsLog = [...roundsLog, computeRound(targetHz, lowHz, highHz)];
-    state = 'revealed';
+    state = "revealed";
   }
 
   function handleNextRound() {
@@ -70,7 +75,7 @@
     lowHz = sliderToHz(0.2);
     highHz = sliderToHz(0.8);
     sliderTouched = false;
-    state = 'idle';
+    state = "idle";
   }
 </script>
 
@@ -80,10 +85,14 @@
   </header>
 
   <main>
-    <WaveformPicker value={waveform} onchange={handleWaveformChange} disabled={state === 'revealed'} />
+    <WaveformPicker
+      value={waveform}
+      onchange={handleWaveformChange}
+      disabled={state === "revealed"}
+    />
 
     <PlayButton
-      playing={state === 'playing'}
+      playing={state === "playing"}
       onpress={handlePress}
       onrelease={handleRelease}
       {waveform}
@@ -94,21 +103,21 @@
       {highHz}
       {actualHz}
       onchange={handleSliderChange}
-      disabled={state === 'revealed'}
+      disabled={state === "revealed"}
     />
 
-    {#if state === 'revealed'}
+    {#if state === "revealed"}
       <SubmitButton label="Next round →" onclick={handleNextRound} />
     {:else}
       <SubmitButton
         label="Submit"
         onclick={handleSubmit}
-        disabled={!(state === 'guessing' && sliderTouched)}
+        disabled={!(state === "guessing" && sliderTouched)}
       />
     {/if}
 
     <StatsPanel
-      totalRounds={totalRounds}
+      {totalRounds}
       withinRangePct={withinPct}
       avgAbsCentsError={avgCents}
     />

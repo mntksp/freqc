@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { scale as scaleTransition } from 'svelte/transition';
-  import { elasticOut } from 'svelte/easing';
-  import { hzToSlider, sliderToHz, formatHz } from '../lib/frequency.js';
+  import { scale as scaleTransition } from "svelte/transition";
+  import { elasticOut } from "svelte/easing";
+  import { hzToSlider, sliderToHz, formatHz } from "../lib/frequency.js";
 
   let {
     lowHz,
@@ -24,9 +24,11 @@
 
   let lowPct = $derived(hzToSlider(lowHz) * 100);
   let highPct = $derived(hzToSlider(highHz) * 100);
-  let actualPct = $derived(actualHz !== null ? hzToSlider(actualHz) * 100 : null);
+  let actualPct = $derived(
+    actualHz !== null ? hzToSlider(actualHz) * 100 : null,
+  );
 
-  let activeThumb = $state<'low' | 'high'>('high');
+  let activeThumb = $state<"low" | "high">("high");
 
   function handleTrackPointerDownCapture(e: PointerEvent) {
     if (disabled) return;
@@ -34,7 +36,7 @@
     const pct = ((e.clientX - rect.left) / rect.width) * 100;
     const distLow = Math.abs(pct - lowPct);
     const distHigh = Math.abs(pct - highPct);
-    activeThumb = distLow <= distHigh ? 'low' : 'high';
+    activeThumb = distLow <= distHigh ? "low" : "high";
   }
 
   function handleLowInput(e: Event) {
@@ -53,9 +55,13 @@
 </script>
 
 <div class="range-slider">
-  <div class="track-container" data-active-thumb={activeThumb} onpointerdowncapture={handleTrackPointerDownCapture}>
+  <div
+    class="track-container"
+    data-active-thumb={activeThumb}
+    onpointerdowncapture={handleTrackPointerDownCapture}
+  >
     <!-- Octave gridlines -->
-    {#each OCTAVE_MARKS as hz}
+    {#each OCTAVE_MARKS as hz (hz)}
       {@const pct = hzToSlider(hz) * 100}
       {#if pct >= 0 && pct <= 100}
         <div class="gridline" style="left: {pct}%"></div>
