@@ -41,3 +41,10 @@ Browser-based frequency ear-training app. Local-only, no hosting.
 - **Commands:** `npm run typecheck` / `npm test` / `npm run test:e2e`.
 - **Failure artifacts:** `playwright-report/` uploaded when E2E fails.
 - All three jobs must pass before merge once branch protection is enabled on `main`.
+
+## Style
+
+- Formatter: Prettier (config in `.prettierrc`) with `prettier-plugin-svelte`. Run `npm run format`.
+- Linter: ESLint flat config (`eslint.config.js`) with `typescript-eslint` + `eslint-plugin-svelte`. Run `npm run lint`.
+- Both run in CI as the `lint` job.
+- Svelte 5 conventions per https://svelte.dev/docs/svelte/overview — runes (`$state` / `$derived` / `$effect`), lowercase HTML event attributes, class-based motion primitives (`Tween` / `Spring`).
