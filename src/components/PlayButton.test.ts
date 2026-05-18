@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/svelte";
 import { userEvent } from "@testing-library/user-event";
 import { fireEvent } from "@testing-library/dom";
 import PlayButton from "./PlayButton.svelte";
-import type { Waveform } from "../lib/audio";
+import type { Waveform } from "../lib/audio.js";
 
 function setup(
   overrides: Partial<{ playing: boolean; waveform: Waveform }> = {},

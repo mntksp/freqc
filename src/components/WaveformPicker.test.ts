@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent } from "@testing-library/user-event";
 import WaveformPicker from "./WaveformPicker.svelte";
-import type { Waveform } from "../lib/audio";
+import type { Waveform } from "../lib/audio.js";
 
 function setup(
   overrides: Partial<{ value: Waveform; disabled: boolean }> = {},

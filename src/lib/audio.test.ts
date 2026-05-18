@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeEach, vi } from "vitest";
-import { AudioEngine } from "./audio";
+import { AudioEngine } from "./audio.js";
 
 interface MockOscillator {
   type: OscillatorType;

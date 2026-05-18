@@ -8,7 +8,7 @@ import {
   centsError,
   isWithinRange,
   formatHz,
-} from "./frequency";
+} from "./frequency.js";
 
 describe("sliderToHz", () => {
   test("maps 0 to MIN_HZ", () => {

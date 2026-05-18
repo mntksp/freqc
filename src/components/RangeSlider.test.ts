@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/svelte";
 import { fireEvent } from "@testing-library/dom";
 import RangeSlider from "./RangeSlider.svelte";
-import { sliderToHz, hzToSlider } from "../lib/frequency";
+import { sliderToHz, hzToSlider } from "../lib/frequency.js";
 
 function setup(
   overrides: Partial<{

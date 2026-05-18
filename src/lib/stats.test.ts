@@ -4,7 +4,7 @@ import {
   withinRangePct,
   avgAbsCentsError,
   type Round,
-} from "./stats";
+} from "./stats.js";
 
 describe("computeRound", () => {
   test("records a hit when actual is inside the guess range", () => {
