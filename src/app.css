@@ -29,6 +29,10 @@
   --low-thumb-label: #c4b5fd;
   --high-thumb-label: #7dd3fc;
   --label-color: rgba(255, 255, 255, 0.6);
+  --correct: #22c55e;
+  --correct-bg: rgba(34, 197, 94, 0.15);
+  --incorrect: #ef4444;
+  --incorrect-bg: rgba(239, 68, 68, 0.15);
 
   font-family:
     "Inter",
@@ -89,4 +93,12 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 2rem;
+}
+
+.top-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
