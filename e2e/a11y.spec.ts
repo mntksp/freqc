@@ -68,7 +68,9 @@ test.describe("accessibility", () => {
     await page.getByRole("button", { name: /play interval/i }).click();
     await page.getByRole("button", { name: "min2" }).click();
     await page.getByRole("button", { name: "Submit" }).click();
-    await expect(page.getByRole("button", { name: /next round/i })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /next round/i }),
+    ).toBeVisible();
     // Wait for animations to settle before auditing
     await page.waitForTimeout(800);
     const result = await new AxeBuilder({ page }).analyze();

@@ -83,9 +83,15 @@ describe("AudioEngine.playMelodicInterval", () => {
     const ctx = lastCtx(engine);
     const gain1 = nthGain(ctx, 0);
     expect(gain1.gain.setValueAtTime).toHaveBeenCalledWith(0.00001, 0);
-    expect(gain1.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(0.25, 0.02);
+    expect(gain1.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.25,
+      0.02,
+    );
     expect(gain1.gain.setValueAtTime).toHaveBeenCalledWith(0.25, 0.98);
-    expect(gain1.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(0.00001, 1.0);
+    expect(gain1.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.00001,
+      1.0,
+    );
   });
 
   test("schedules attack/release ramps for note 2", () => {
@@ -93,9 +99,18 @@ describe("AudioEngine.playMelodicInterval", () => {
     const ctx = lastCtx(engine);
     const gain2 = nthGain(ctx, 1);
     expect(gain2.gain.setValueAtTime).toHaveBeenCalledWith(0.00001, 1.2);
-    expect(gain2.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(0.25, expect.closeTo(1.22, 4));
-    expect(gain2.gain.setValueAtTime).toHaveBeenCalledWith(0.25, expect.closeTo(2.18, 4));
-    expect(gain2.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(0.00001, expect.closeTo(2.2, 4));
+    expect(gain2.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.25,
+      expect.closeTo(1.22, 4),
+    );
+    expect(gain2.gain.setValueAtTime).toHaveBeenCalledWith(
+      0.25,
+      expect.closeTo(2.18, 4),
+    );
+    expect(gain2.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+      0.00001,
+      expect.closeTo(2.2, 4),
+    );
   });
 
   test("starts oscillators at correct scheduled times", () => {

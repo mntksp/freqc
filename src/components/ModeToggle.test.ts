@@ -5,9 +5,7 @@ import ModeToggle from "./ModeToggle.svelte";
 
 type Mode = "frequency" | "interval";
 
-function setup(
-  overrides: Partial<{ value: Mode; disabled: boolean }> = {},
-) {
+function setup(overrides: Partial<{ value: Mode; disabled: boolean }> = {}) {
   const onchange = vi.fn();
   const result = render(ModeToggle, {
     value: "frequency",

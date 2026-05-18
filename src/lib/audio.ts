@@ -75,7 +75,10 @@ export class AudioEngine {
       gain.gain.setValueAtTime(0.00001, startTime);
       gain.gain.exponentialRampToValueAtTime(peakGain, startTime + rampSec);
       gain.gain.setValueAtTime(peakGain, startTime + noteDurationSec - rampSec);
-      gain.gain.exponentialRampToValueAtTime(0.00001, startTime + noteDurationSec);
+      gain.gain.exponentialRampToValueAtTime(
+        0.00001,
+        startTime + noteDurationSec,
+      );
       gain.connect(ctx.destination);
 
       const osc = ctx.createOscillator();

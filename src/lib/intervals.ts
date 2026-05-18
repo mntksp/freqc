@@ -1,4 +1,6 @@
-export const INTERVAL_SEMITONES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+export const INTERVAL_SEMITONES = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+] as const;
 export type IntervalSemitone = (typeof INTERVAL_SEMITONES)[number];
 export type IntervalDirection = "ascending" | "descending";
 
@@ -35,7 +37,10 @@ export const INTERVAL_ROOT_MIN_HZ = 100;
 export const INTERVAL_ROOT_MAX_HZ = 2000;
 
 export function randomRootHz(): number {
-  return INTERVAL_ROOT_MIN_HZ * Math.pow(INTERVAL_ROOT_MAX_HZ / INTERVAL_ROOT_MIN_HZ, Math.random());
+  return (
+    INTERVAL_ROOT_MIN_HZ *
+    Math.pow(INTERVAL_ROOT_MAX_HZ / INTERVAL_ROOT_MIN_HZ, Math.random())
+  );
 }
 
 export function randomDirection(): IntervalDirection {
@@ -43,7 +48,9 @@ export function randomDirection(): IntervalDirection {
 }
 
 export function randomIntervalSemitones(): IntervalSemitone {
-  return INTERVAL_SEMITONES[Math.floor(Math.random() * INTERVAL_SEMITONES.length)]!;
+  return INTERVAL_SEMITONES[
+    Math.floor(Math.random() * INTERVAL_SEMITONES.length)
+  ]!;
 }
 
 export function secondNoteHz(
