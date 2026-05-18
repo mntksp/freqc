@@ -43,7 +43,7 @@ export function randomDirection(): IntervalDirection {
 }
 
 export function randomIntervalSemitones(): IntervalSemitone {
-  return INTERVAL_SEMITONES[Math.floor(Math.random() * INTERVAL_SEMITONES.length)];
+  return INTERVAL_SEMITONES[Math.floor(Math.random() * INTERVAL_SEMITONES.length)]!;
 }
 
 export function secondNoteHz(

@@ -1,6 +1,5 @@
 import { describe, expect, test, vi, afterEach } from "vitest";
 import {
-  INTERVAL_SEMITONES,
   INTERVALS,
   intervalForSemitones,
   INTERVAL_ROOT_MIN_HZ,
@@ -17,8 +16,8 @@ describe("INTERVALS", () => {
   });
 
   test("starts with min2 and ends with Oct", () => {
-    expect(INTERVALS[0].shortName).toBe("min2");
-    expect(INTERVALS[11].shortName).toBe("Oct");
+    expect(INTERVALS[0]!.shortName).toBe("min2");
+    expect(INTERVALS[11]!.shortName).toBe("Oct");
   });
 
   test("all shortNames are unique", () => {

@@ -34,7 +34,7 @@ export function currentStreak(rounds: readonly IntervalRound[]): number {
 
   let streak = 0;
   for (let i = rounds.length - 1; i >= 0; i--) {
-    if (rounds[i].correct) {
+    if (rounds[i]!.correct) {
       streak++;
     } else {
       break;
