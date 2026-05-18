@@ -67,7 +67,7 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    padding: 6px 10px;
+    padding: 0.375rem 0.625rem;
     border-radius: 999px;
     border: none;
     background: transparent;
@@ -76,7 +76,7 @@
     transition:
       background 0.2s,
       color 0.2s;
-    font-size: 10px;
+    font-size: 0.625rem;
   }
 
   .option:disabled {
@@ -96,7 +96,7 @@
 
   .label {
     font-family: inherit;
-    font-size: 10px;
+    font-size: 0.625rem;
     line-height: 1;
   }
 </style>

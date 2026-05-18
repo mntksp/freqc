@@ -90,8 +90,8 @@
 
 <style>
   .play-btn {
-    width: 120px;
-    height: 120px;
+    width: 7.5rem;
+    height: 7.5rem;
     border-radius: 50%;
     border: 2px solid var(--accent);
     background: var(--btn-bg);
@@ -111,7 +111,7 @@
 
   .play-btn:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    outline-offset: 0.25rem;
   }
 
   .play-btn:hover {

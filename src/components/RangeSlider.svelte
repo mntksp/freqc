@@ -129,16 +129,16 @@
 <style>
   .range-slider {
     width: 100%;
-    padding: 16px 0 40px;
+    padding: 1rem 0 2.5rem;
     position: relative;
   }
 
   .track-container {
     position: relative;
-    height: 6px;
+    height: 0.375rem;
     background: var(--track-bg);
-    border-radius: 3px;
-    margin: 24px 0 8px;
+    border-radius: 0.1875rem;
+    margin: 1.5rem 0 0.5rem;
   }
 
   .gridline {
@@ -155,13 +155,13 @@
     top: 0;
     height: 100%;
     background: var(--accent-translucent);
-    border-radius: 3px;
+    border-radius: 0.1875rem;
     pointer-events: none;
   }
 
   .actual-marker {
     position: absolute;
-    top: -28px;
+    top: -1.75rem;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
@@ -171,15 +171,15 @@
   }
 
   .actual-label {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--actual-color);
     white-space: nowrap;
-    margin-bottom: 2px;
+    margin-bottom: 0.125rem;
   }
 
   .actual-line {
     width: 2px;
-    height: 34px;
+    height: 2.125rem;
     background: var(--actual-color);
     border-radius: 1px;
   }
@@ -223,8 +223,8 @@
     pointer-events: all;
     -webkit-appearance: none;
     appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 1.25rem;
+    height: 1.25rem;
     border-radius: 50%;
     border: 2px solid;
     cursor: grab;
@@ -249,8 +249,8 @@
   /* Firefox */
   .thumb::-moz-range-thumb {
     pointer-events: all;
-    width: 20px;
-    height: 20px;
+    width: 1.25rem;
+    height: 1.25rem;
     border-radius: 50%;
     border: 2px solid;
     cursor: grab;
@@ -276,14 +276,14 @@
 
   .labels {
     position: relative;
-    height: 20px;
-    margin-top: 8px;
+    height: 1.25rem;
+    margin-top: 0.5rem;
   }
 
   .label {
     position: absolute;
     transform: translateX(-50%);
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--label-color);
     white-space: nowrap;
   }

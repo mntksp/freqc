@@ -16,12 +16,12 @@
 
 <style>
   .submit-btn {
-    padding: 12px 32px;
-    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
     border: 2px solid var(--accent);
     background: var(--accent);
     color: #fff;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition:
@@ -44,7 +44,7 @@
 
   .submit-btn:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    outline-offset: 0.25rem;
   }
 
   .submit-btn:disabled {
