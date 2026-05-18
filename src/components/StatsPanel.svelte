@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { tweened } from 'svelte/motion';
-  import { cubicOut } from 'svelte/easing';
-  import { fly } from 'svelte/transition';
+  import { Tween } from "svelte/motion";
+  import { cubicOut } from "svelte/easing";
+  import { fly } from "svelte/transition";
 
   let {
     totalRounds,
@@ -13,29 +13,29 @@
     avgAbsCentsError: number;
   } = $props();
 
-  const tweenedRounds = tweened(0, { duration: 600, easing: cubicOut });
-  const tweenedWithin = tweened(0, { duration: 600, easing: cubicOut });
-  const tweenedCents = tweened(0, { duration: 600, easing: cubicOut });
+  const tRounds = new Tween(0, { duration: 600, easing: cubicOut });
+  const tWithin = new Tween(0, { duration: 600, easing: cubicOut });
+  const tCents = new Tween(0, { duration: 600, easing: cubicOut });
 
   $effect(() => {
-    tweenedRounds.set(totalRounds);
-    tweenedWithin.set(withinRangePct);
-    tweenedCents.set(avgAbsCentsError);
+    tRounds.target = totalRounds;
+    tWithin.target = withinRangePct;
+    tCents.target = avgAbsCentsError;
   });
 </script>
 
 {#if totalRounds > 0}
   <div class="stats-panel" transition:fly={{ y: 20, duration: 400 }}>
     <div class="card">
-      <div class="value">{Math.round($tweenedRounds)}</div>
+      <div class="value">{Math.round(tRounds.current)}</div>
       <div class="label">Rounds</div>
     </div>
     <div class="card">
-      <div class="value">{Math.round($tweenedWithin)}%</div>
+      <div class="value">{Math.round(tWithin.current)}%</div>
       <div class="label">Within Range</div>
     </div>
     <div class="card">
-      <div class="value">{Math.round($tweenedCents)}¢</div>
+      <div class="value">{Math.round(tCents.current)}¢</div>
       <div class="label">Avg Error</div>
     </div>
   </div>
@@ -44,31 +44,31 @@
 <style>
   .stats-panel {
     display: flex;
-    gap: 16px;
+    gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
   }
 
   .card {
-    background: var(--card-bg, #1a1a2e);
-    border: 1px solid var(--card-border, rgba(255, 255, 255, 0.08));
-    border-radius: 12px;
-    padding: 16px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.5rem;
     text-align: center;
-    min-width: 100px;
+    min-width: 6.25rem;
   }
 
   .value {
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: 700;
-    color: var(--accent-bright, #a78bfa);
+    color: var(--accent-bright);
     line-height: 1;
-    margin-bottom: 6px;
+    margin-bottom: 0.375rem;
   }
 
   .label {
-    font-size: 12px;
-    color: var(--label-color, rgba(255, 255, 255, 0.78));
+    font-size: 0.75rem;
+    color: var(--label-color);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }

@@ -1,78 +1,95 @@
-import { describe, expect, test, beforeEach } from 'vitest';
-import { SessionStats } from './stats';
+import { describe, expect, test } from "vitest";
+import {
+  computeRound,
+  withinRangePct,
+  avgAbsCentsError,
+  type Round,
+} from "./stats.js";
 
-describe('SessionStats', () => {
-  let stats: SessionStats;
-
-  beforeEach(() => {
-    stats = new SessionStats();
+describe("computeRound", () => {
+  test("records a hit when actual is inside the guess range", () => {
+    const round = computeRound(200, 100, 400);
+    expect(round.withinRange).toBe(true);
   });
 
-  test('starts empty', () => {
-    expect(stats.totalRounds).toBe(0);
-    expect(stats.withinRangePct).toBe(0);
-    expect(stats.avgAbsCentsError).toBe(0);
-    expect(stats.getRounds()).toEqual([]);
+  test("records a miss when actual is outside the guess range", () => {
+    const round = computeRound(50, 100, 400);
+    expect(round.withinRange).toBe(false);
   });
 
-  test('records a hit when actual is inside the guess range', () => {
-    stats.recordRound(200, 100, 400);
-    expect(stats.totalRounds).toBe(1);
-    expect(stats.withinRangePct).toBe(100);
-  });
-
-  test('records a miss when actual is outside the guess range', () => {
-    stats.recordRound(50, 100, 400);
-    expect(stats.totalRounds).toBe(1);
-    expect(stats.withinRangePct).toBe(0);
-  });
-
-  test('uses the geometric mean of the guess range for cents error', () => {
+  test("uses the geometric mean of the guess range for cents error", () => {
     // Geometric mean of (100, 400) = 200, so cents error to actual=200 is 0.
-    stats.recordRound(200, 100, 400);
-    expect(stats.avgAbsCentsError).toBe(0);
+    const round = computeRound(200, 100, 400);
+    expect(round.absCentsError).toBeCloseTo(0, 6);
   });
 
-  test('cents error reflects octave distance from the geometric center', () => {
+  test("cents error reflects octave distance from the geometric center", () => {
     // Center is geometric mean of (200, 800) = 400. Actual = 200 → -1200 cents → abs 1200.
-    stats.recordRound(200, 200, 800);
-    expect(stats.avgAbsCentsError).toBe(1200);
+    const round = computeRound(200, 200, 800);
+    expect(round.absCentsError).toBe(1200);
   });
 
-  test('within-range percent computes from mixed rounds', () => {
-    stats.recordRound(200, 100, 400); // hit
-    stats.recordRound(200, 100, 400); // hit
-    stats.recordRound(50, 100, 400); // miss
-    stats.recordRound(800, 100, 400); // miss
-    expect(stats.withinRangePct).toBe(50);
-  });
-
-  test('avgAbsCentsError averages across rounds', () => {
-    stats.recordRound(200, 100, 400); // 0 cents
-    stats.recordRound(200, 200, 800); // 1200 cents
-    expect(stats.avgAbsCentsError).toBe(600);
-  });
-
-  test('reset clears all rounds', () => {
-    stats.recordRound(200, 100, 400);
-    stats.recordRound(200, 200, 800);
-    stats.reset();
-    expect(stats.totalRounds).toBe(0);
-    expect(stats.withinRangePct).toBe(0);
-    expect(stats.avgAbsCentsError).toBe(0);
-    expect(stats.getRounds()).toEqual([]);
-  });
-
-  test('getRounds returns recorded round metadata', () => {
-    stats.recordRound(200, 100, 400);
-    const rounds = stats.getRounds();
-    expect(rounds).toHaveLength(1);
-    expect(rounds[0]).toMatchObject({
+  test("returns correct round metadata", () => {
+    const round = computeRound(200, 100, 400);
+    expect(round).toMatchObject({
       actualHz: 200,
       guessLowHz: 100,
       guessHighHz: 400,
       withinRange: true,
     });
-    expect(rounds[0].absCentsError).toBeCloseTo(0, 6);
+    expect(round.absCentsError).toBeCloseTo(0, 6);
+  });
+});
+
+describe("withinRangePct", () => {
+  test("empty returns 0", () => {
+    expect(withinRangePct([])).toBe(0);
+  });
+
+  test("all hits returns 100", () => {
+    const rounds: Round[] = [
+      computeRound(200, 100, 400),
+      computeRound(200, 100, 400),
+    ];
+    expect(withinRangePct(rounds)).toBe(100);
+  });
+
+  test("all misses returns 0", () => {
+    const rounds: Round[] = [computeRound(50, 100, 400)];
+    expect(withinRangePct(rounds)).toBe(0);
+  });
+
+  test("computes from mixed rounds", () => {
+    const rounds: Round[] = [
+      computeRound(200, 100, 400), // hit
+      computeRound(200, 100, 400), // hit
+      computeRound(50, 100, 400), // miss
+      computeRound(800, 100, 400), // miss
+    ];
+    expect(withinRangePct(rounds)).toBe(50);
+  });
+});
+
+describe("avgAbsCentsError", () => {
+  test("empty returns 0", () => {
+    expect(avgAbsCentsError([])).toBe(0);
+  });
+
+  test("single round with 0 error", () => {
+    const rounds: Round[] = [computeRound(200, 100, 400)];
+    expect(avgAbsCentsError(rounds)).toBe(0);
+  });
+
+  test("single round with 1200 cents error", () => {
+    const rounds: Round[] = [computeRound(200, 200, 800)];
+    expect(avgAbsCentsError(rounds)).toBe(1200);
+  });
+
+  test("averages across rounds", () => {
+    const rounds: Round[] = [
+      computeRound(200, 100, 400), // 0 cents
+      computeRound(200, 200, 800), // 1200 cents
+    ];
+    expect(avgAbsCentsError(rounds)).toBe(600);
   });
 });

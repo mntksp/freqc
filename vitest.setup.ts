@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom/vitest';
-import { vi } from 'vitest';
+import "@testing-library/jest-dom/vitest";
+import { vi } from "vitest";
 
 class MockAudioParam {
   value = 0;
@@ -14,7 +14,7 @@ class MockGainNode {
 }
 
 class MockOscillator {
-  type: OscillatorType = 'sine';
+  type: OscillatorType = "sine";
   frequency = new MockAudioParam();
   connect = vi.fn();
   disconnect = vi.fn();
@@ -30,9 +30,9 @@ class MockAudioContext {
   close = vi.fn(() => Promise.resolve());
 }
 
-vi.stubGlobal('AudioContext', MockAudioContext);
+vi.stubGlobal("AudioContext", MockAudioContext);
 
-if (typeof HTMLElement !== 'undefined') {
+if (typeof HTMLElement !== "undefined") {
   if (!HTMLElement.prototype.setPointerCapture) {
     HTMLElement.prototype.setPointerCapture = vi.fn();
   }
@@ -54,11 +54,11 @@ if (typeof HTMLElement !== 'undefined') {
       finished: Promise.resolve(),
       onfinish: null,
       oncancel: null,
-    })) as unknown as Element['animate'];
+    })) as unknown as Element["animate"];
   }
 }
 
-if (typeof window !== 'undefined' && !window.matchMedia) {
+if (typeof window !== "undefined" && !window.matchMedia) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: false,
     media: query,

@@ -5,7 +5,7 @@ Browser-based frequency ear-training app. Local-only, no hosting.
 ## Core decisions
 
 - **Tech stack:** Svelte 5 + TypeScript + Vite
-- **Entry point:** single `./start.sh` (auto-runs `npm install` on first launch, then `npm run dev -- --open`)
+- **Entry point:** single `./start.sh` (auto-runs `npm ci` on first launch, then `npm run dev -- --open`)
 - **Audio:** Web Audio API directly (`AudioContext` + `OscillatorNode` + `GainNode`). No audio libraries.
 - **Frequency range:** 30 Hz – 20,000 Hz
 - **Slider scale:** logarithmic — `hz = 30 * (20000/30) ** sliderValue`. Equal slider distance = equal octaves.
@@ -41,3 +41,10 @@ Browser-based frequency ear-training app. Local-only, no hosting.
 - **Commands:** `npm run typecheck` / `npm test` / `npm run test:e2e`.
 - **Failure artifacts:** `playwright-report/` uploaded when E2E fails.
 - All three jobs must pass before merge once branch protection is enabled on `main`.
+
+## Style
+
+- Formatter: Prettier (config in `.prettierrc`) with `prettier-plugin-svelte`. Run `npm run format`.
+- Linter: ESLint flat config (`eslint.config.js`) with `typescript-eslint` + `eslint-plugin-svelte`. Run `npm run lint`.
+- Both run in CI as the `lint` job.
+- Svelte 5 conventions per https://svelte.dev/docs/svelte/overview — runes (`$state` / `$derived` / `$effect`), lowercase HTML event attributes, class-based motion primitives (`Tween` / `Spring`).

@@ -1,15 +1,15 @@
-import { defineConfig } from 'vitest/config';
-import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { defineConfig } from "vitest/config";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
 
 export default defineConfig({
-  plugins: [svelte({ hot: !process.env.VITEST })],
+  plugins: [svelte()],
   test: {
-    environment: 'jsdom',
+    environment: "jsdom",
     globals: true,
-    setupFiles: ['./vitest.setup.ts'],
-    include: ['src/**/*.test.ts'],
+    setupFiles: ["./vitest.setup.ts"],
+    include: ["src/**/*.test.ts"],
   },
   resolve: {
-    conditions: ['browser'],
+    conditions: ["browser"],
   },
 });

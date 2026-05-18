@@ -1,4 +1,5 @@
-export type Waveform = 'sine' | 'square' | 'sawtooth' | 'triangle';
+export const WAVEFORMS = ["sine", "square", "sawtooth", "triangle"] as const;
+export type Waveform = (typeof WAVEFORMS)[number];
 
 export class AudioEngine {
   private ctx: AudioContext | null = null;
@@ -19,7 +20,11 @@ export class AudioEngine {
       this.gainNode = null;
     }
     if (this.oscillator) {
-      try { this.oscillator.stop(); } catch {}
+      try {
+        this.oscillator.stop();
+      } catch {
+        // oscillator may already be stopped; ignore the error
+      }
       this.oscillator.disconnect();
       this.oscillator = null;
     }
@@ -42,7 +47,8 @@ export class AudioEngine {
   }
 
   stop(): void {
-    if (!this._isPlaying || !this.oscillator || !this.gainNode || !this.ctx) return;
+    if (!this._isPlaying || !this.oscillator || !this.gainNode || !this.ctx)
+      return;
 
     const ctx = this.ctx;
     const gain = this.gainNode;

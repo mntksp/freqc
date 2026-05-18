@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { spring } from 'svelte/motion';
-  import type { Waveform } from '../lib/audio.js';
+  import { Spring } from "svelte/motion";
+  import type { Waveform } from "../lib/audio.js";
 
   let {
     onpress,
     onrelease,
     playing,
-    waveform = 'sine',
+    waveform = "sine",
   }: {
     onpress: () => void;
     onrelease: () => void;
@@ -15,17 +15,16 @@
   } = $props();
 
   const paths: Record<Waveform, string> = {
-    sine:     'M0 12 Q5 4 10 12 Q15 20 20 12 Q25 4 30 12 Q35 20 40 12',
-    square:   'M0 20 L0 4 L10 4 L10 20 L20 20 L20 4 L30 4 L30 20 L40 20',
-    sawtooth: 'M0 20 L10 4 L10 20 L20 4 L20 20 L30 4 L30 20 L40 4',
-    triangle: 'M0 20 L10 4 L20 20 L30 4 L40 20',
+    sine: "M0 12 Q5 4 10 12 Q15 20 20 12 Q25 4 30 12 Q35 20 40 12",
+    square: "M0 20 L0 4 L10 4 L10 20 L20 20 L20 4 L30 4 L30 20 L40 20",
+    sawtooth: "M0 20 L10 4 L10 20 L20 4 L20 20 L30 4 L30 20 L40 4",
+    triangle: "M0 20 L10 4 L20 20 L30 4 L40 20",
   };
 
   let pressed = $state(false);
-  const scale = spring(1, { stiffness: 0.3, damping: 0.6 });
-
-  $effect(() => {
-    scale.set(playing ? 0.93 : 1);
+  const scale = Spring.of(() => (playing ? 0.93 : 1), {
+    stiffness: 0.3,
+    damping: 0.6,
   });
 
   function handlePointerDown(e: PointerEvent) {
@@ -48,7 +47,7 @@
   }
 
   function handleKeyDown(e: KeyboardEvent) {
-    if (e.key === ' ') {
+    if (e.key === " ") {
       e.preventDefault();
       if (!pressed) {
         pressed = true;
@@ -58,7 +57,7 @@
   }
 
   function handleKeyUp(e: KeyboardEvent) {
-    if (e.key === ' ' && pressed) {
+    if (e.key === " " && pressed) {
       pressed = false;
       onrelease();
     }
@@ -70,7 +69,7 @@
   class:playing
   tabindex="0"
   aria-label="Play tone (hold)"
-  style="transform: scale({$scale})"
+  style="transform: scale({scale.current})"
   onpointerdown={handlePointerDown}
   onpointerup={handlePointerUp}
   onpointercancel={handlePointerCancel}
@@ -91,40 +90,43 @@
 
 <style>
   .play-btn {
-    width: 120px;
-    height: 120px;
+    width: 7.5rem;
+    height: 7.5rem;
     border-radius: 50%;
-    border: 2px solid var(--accent, #7c3aed);
-    background: var(--btn-bg, #1a1a2e);
-    color: var(--accent, #7c3aed);
+    border: 2px solid var(--accent);
+    background: var(--btn-bg);
+    color: var(--accent);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     outline: none;
-    transition: border-color 0.2s, background 0.2s;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
     box-shadow: 0 0 0 0 transparent;
     user-select: none;
     touch-action: none;
   }
 
   .play-btn:focus-visible {
-    outline: 2px solid var(--accent, #7c3aed);
-    outline-offset: 4px;
+    outline: 2px solid var(--accent);
+    outline-offset: 0.25rem;
   }
 
   .play-btn:hover {
-    background: var(--btn-hover-bg, #22223b);
+    background: var(--btn-hover-bg);
   }
 
   .play-btn.playing {
     animation: pulse-glow 1s ease-in-out infinite;
-    border-color: var(--accent-bright, #a855f7);
-    color: var(--accent-bright, #a855f7);
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
   }
 
   @keyframes pulse-glow {
-    0%, 100% {
+    0%,
+    100% {
       box-shadow: 0 0 8px 2px rgba(124, 58, 237, 0.4);
     }
     50% {

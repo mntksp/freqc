@@ -16,21 +16,24 @@
 
 <style>
   .submit-btn {
-    padding: 12px 32px;
-    border-radius: 8px;
-    border: 2px solid var(--accent, #7c3aed);
-    background: var(--accent, #7c3aed);
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    border: 2px solid var(--accent);
+    background: var(--accent);
     color: #fff;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    transition:
+      background 0.15s,
+      transform 0.1s,
+      box-shadow 0.15s;
     box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
   }
 
   .submit-btn:hover:not(:disabled) {
-    background: var(--accent-hover, #6d28d9);
-    border-color: var(--accent-hover, #6d28d9);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
     box-shadow: 0 4px 16px rgba(124, 58, 237, 0.5);
   }
 
@@ -40,8 +43,8 @@
   }
 
   .submit-btn:focus-visible {
-    outline: 2px solid var(--accent, #7c3aed);
-    outline-offset: 4px;
+    outline: 2px solid var(--accent);
+    outline-offset: 0.25rem;
   }
 
   .submit-btn:disabled {

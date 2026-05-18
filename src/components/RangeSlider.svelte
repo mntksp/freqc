@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { scale as scaleTransition } from 'svelte/transition';
-  import { elasticOut } from 'svelte/easing';
-  import { hzToSlider, sliderToHz, formatHz } from '../lib/frequency.js';
+  import { scale as scaleTransition } from "svelte/transition";
+  import { elasticOut } from "svelte/easing";
+  import { hzToSlider, sliderToHz, formatHz } from "../lib/frequency.js";
 
   let {
     lowHz,
@@ -24,9 +24,11 @@
 
   let lowPct = $derived(hzToSlider(lowHz) * 100);
   let highPct = $derived(hzToSlider(highHz) * 100);
-  let actualPct = $derived(actualHz !== null ? hzToSlider(actualHz) * 100 : null);
+  let actualPct = $derived(
+    actualHz !== null ? hzToSlider(actualHz) * 100 : null,
+  );
 
-  let activeThumb = $state<'low' | 'high'>('high');
+  let activeThumb = $state<"low" | "high">("high");
 
   function handleTrackPointerDownCapture(e: PointerEvent) {
     if (disabled) return;
@@ -34,30 +36,32 @@
     const pct = ((e.clientX - rect.left) / rect.width) * 100;
     const distLow = Math.abs(pct - lowPct);
     const distHigh = Math.abs(pct - highPct);
-    activeThumb = distLow <= distHigh ? 'low' : 'high';
+    activeThumb = distLow <= distHigh ? "low" : "high";
   }
 
   function handleLowInput(e: Event) {
     const raw = Number((e.target as HTMLInputElement).value);
-    const newLow = sliderToHz(raw / 1000);
-    const curHigh = highHz;
-    const newLowClamped = newLow < curHigh - sliderToHz(1 / 1000) ? newLow : curHigh - sliderToHz(1 / 1000);
-    onchange(newLowClamped, curHigh);
+    if (!Number.isFinite(raw)) return;
+    const clamped = Math.min(raw, highSlider - 1);
+    onchange(sliderToHz(clamped / 1000), highHz);
   }
 
   function handleHighInput(e: Event) {
     const raw = Number((e.target as HTMLInputElement).value);
-    const newHigh = sliderToHz(raw / 1000);
-    const curLow = lowHz;
-    const newHighClamped = newHigh > curLow + sliderToHz(1 / 1000) ? newHigh : curLow + sliderToHz(1 / 1000);
-    onchange(curLow, newHighClamped);
+    if (!Number.isFinite(raw)) return;
+    const clamped = Math.max(raw, lowSlider + 1);
+    onchange(lowHz, sliderToHz(clamped / 1000));
   }
 </script>
 
 <div class="range-slider">
-  <div class="track-container" onpointerdowncapture={handleTrackPointerDownCapture}>
+  <div
+    class="track-container"
+    data-active-thumb={activeThumb}
+    onpointerdowncapture={handleTrackPointerDownCapture}
+  >
     <!-- Octave gridlines -->
-    {#each OCTAVE_MARKS as hz}
+    {#each OCTAVE_MARKS as hz (hz)}
       {@const pct = hzToSlider(hz) * 100}
       {#if pct >= 0 && pct <= 100}
         <div class="gridline" style="left: {pct}%"></div>
@@ -86,7 +90,6 @@
     <input
       type="range"
       class="thumb thumb-low"
-      style="z-index: {activeThumb === 'low' ? 4 : 2}"
       min="0"
       max="1000"
       step="1"
@@ -101,7 +104,6 @@
     <input
       type="range"
       class="thumb thumb-high"
-      style="z-index: {activeThumb === 'high' ? 4 : 3}"
       min="0"
       max="1000"
       step="1"
@@ -127,16 +129,16 @@
 <style>
   .range-slider {
     width: 100%;
-    padding: 16px 0 40px;
+    padding: 1rem 0 2.5rem;
     position: relative;
   }
 
   .track-container {
     position: relative;
-    height: 6px;
-    background: var(--track-bg, #2a2a3e);
-    border-radius: 3px;
-    margin: 24px 0 8px;
+    height: 0.375rem;
+    background: var(--track-bg);
+    border-radius: 0.1875rem;
+    margin: 1.5rem 0 0.5rem;
   }
 
   .gridline {
@@ -144,7 +146,7 @@
     top: -4px;
     bottom: -4px;
     width: 1px;
-    background: var(--gridline-color, rgba(255, 255, 255, 0.1));
+    background: var(--gridline-color);
     pointer-events: none;
   }
 
@@ -152,14 +154,14 @@
     position: absolute;
     top: 0;
     height: 100%;
-    background: var(--accent-translucent, rgba(124, 58, 237, 0.35));
-    border-radius: 3px;
+    background: var(--accent-translucent);
+    border-radius: 0.1875rem;
     pointer-events: none;
   }
 
   .actual-marker {
     position: absolute;
-    top: -28px;
+    top: -1.75rem;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
@@ -169,16 +171,16 @@
   }
 
   .actual-label {
-    font-size: 11px;
-    color: var(--actual-color, #f59e0b);
+    font-size: 0.6875rem;
+    color: var(--actual-color);
     white-space: nowrap;
-    margin-bottom: 2px;
+    margin-bottom: 0.125rem;
   }
 
   .actual-line {
     width: 2px;
-    height: 34px;
-    background: var(--actual-color, #f59e0b);
+    height: 2.125rem;
+    background: var(--actual-color);
     border-radius: 1px;
   }
 
@@ -196,6 +198,19 @@
     cursor: pointer;
     margin: 0;
     pointer-events: none;
+    z-index: 2;
+  }
+
+  .thumb-high {
+    z-index: 3;
+  }
+
+  [data-active-thumb="low"] .thumb-low {
+    z-index: 4;
+  }
+
+  [data-active-thumb="high"] .thumb-high {
+    z-index: 4;
   }
 
   .thumb:disabled {
@@ -208,8 +223,8 @@
     pointer-events: all;
     -webkit-appearance: none;
     appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 1.25rem;
+    height: 1.25rem;
     border-radius: 50%;
     border: 2px solid;
     cursor: grab;
@@ -220,35 +235,35 @@
   }
 
   .thumb-low::-webkit-slider-thumb {
-    background: var(--low-thumb, #7c3aed);
-    border-color: var(--low-thumb, #7c3aed);
+    background: var(--low-thumb);
+    border-color: var(--low-thumb);
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
   }
 
   .thumb-high::-webkit-slider-thumb {
-    background: var(--high-thumb, #0ea5e9);
-    border-color: var(--high-thumb, #0ea5e9);
+    background: var(--high-thumb);
+    border-color: var(--high-thumb);
     box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
   }
 
   /* Firefox */
   .thumb::-moz-range-thumb {
     pointer-events: all;
-    width: 20px;
-    height: 20px;
+    width: 1.25rem;
+    height: 1.25rem;
     border-radius: 50%;
     border: 2px solid;
     cursor: grab;
   }
 
   .thumb-low::-moz-range-thumb {
-    background: var(--low-thumb, #7c3aed);
-    border-color: var(--low-thumb, #7c3aed);
+    background: var(--low-thumb);
+    border-color: var(--low-thumb);
   }
 
   .thumb-high::-moz-range-thumb {
-    background: var(--high-thumb, #0ea5e9);
-    border-color: var(--high-thumb, #0ea5e9);
+    background: var(--high-thumb);
+    border-color: var(--high-thumb);
   }
 
   .thumb::-webkit-slider-runnable-track {
@@ -261,23 +276,23 @@
 
   .labels {
     position: relative;
-    height: 20px;
-    margin-top: 8px;
+    height: 1.25rem;
+    margin-top: 0.5rem;
   }
 
   .label {
     position: absolute;
     transform: translateX(-50%);
-    font-size: 11px;
-    color: var(--label-color, rgba(255, 255, 255, 0.6));
+    font-size: 0.6875rem;
+    color: var(--label-color);
     white-space: nowrap;
   }
 
   .label-low {
-    color: var(--low-thumb-label, #c4b5fd);
+    color: var(--low-thumb-label);
   }
 
   .label-high {
-    color: var(--high-thumb-label, #7dd3fc);
+    color: var(--high-thumb-label);
   }
 </style>
