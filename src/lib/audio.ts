@@ -6,6 +6,7 @@ export class AudioEngine {
   private oscillator: OscillatorNode | null = null;
   private gainNode: GainNode | null = null;
   private _isPlaying = false;
+  private melodicNodes: Array<{ osc: OscillatorNode; gain: GainNode }> = [];
 
   get isPlaying(): boolean {
     return this._isPlaying;
@@ -46,6 +47,51 @@ export class AudioEngine {
     this._isPlaying = true;
   }
 
+  playMelodicInterval(hz1: number, hz2: number, waveform: Waveform): void {
+    if (!this.ctx) this.ctx = new AudioContext();
+
+    // Tear down any previous melodic batch
+    for (const { osc, gain } of this.melodicNodes) {
+      gain.disconnect();
+      osc.disconnect();
+      try {
+        osc.stop();
+      } catch {
+        // may already be stopped
+      }
+    }
+    this.melodicNodes = [];
+
+    const ctx = this.ctx;
+    const t0 = ctx.currentTime;
+
+    const noteDurationSec = 1.0;
+    const gapSec = 0.2;
+    const rampSec = 0.02;
+    const peakGain = 0.25;
+
+    const scheduleNote = (hz: number, startTime: number) => {
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.00001, startTime);
+      gain.gain.exponentialRampToValueAtTime(peakGain, startTime + rampSec);
+      gain.gain.setValueAtTime(peakGain, startTime + noteDurationSec - rampSec);
+      gain.gain.exponentialRampToValueAtTime(0.00001, startTime + noteDurationSec);
+      gain.connect(ctx.destination);
+
+      const osc = ctx.createOscillator();
+      osc.type = waveform;
+      osc.frequency.value = hz;
+      osc.connect(gain);
+      osc.start(startTime);
+      osc.stop(startTime + noteDurationSec + 0.005);
+
+      this.melodicNodes.push({ osc, gain });
+    };
+
+    scheduleNote(hz1, t0);
+    scheduleNote(hz2, t0 + noteDurationSec + gapSec);
+  }
+
   stop(): void {
     if (!this._isPlaying || !this.oscillator || !this.gainNode || !this.ctx)
       return;
@@ -67,6 +113,16 @@ export class AudioEngine {
     if (this._isPlaying) {
       this.stop();
     }
+    for (const { osc, gain } of this.melodicNodes) {
+      gain.disconnect();
+      osc.disconnect();
+      try {
+        osc.stop();
+      } catch {
+        // may already be stopped
+      }
+    }
+    this.melodicNodes = [];
     if (this.ctx) {
       void this.ctx.close();
       this.ctx = null;
