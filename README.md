@@ -36,12 +36,12 @@ Accuracy is reported as **cents error** (`1200 × log₂(guessCenter / actual)`)
 
 ## Controls
 
-| Action | Input |
-|--------|-------|
-| Play tone | Hold play button or hold **Space** |
-| Adjust range | Drag slider thumbs |
-| Pick interval | Click an interval button |
-| Submit guess | Click **Submit** or press **Enter** |
+| Action        | Input                               |
+| ------------- | ----------------------------------- |
+| Play tone     | Hold play button or hold **Space**  |
+| Adjust range  | Drag slider thumbs                  |
+| Pick interval | Click an interval button            |
+| Submit guess  | Click **Submit** or press **Enter** |
 
 ---
 
